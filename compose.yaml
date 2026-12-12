@@ -32,6 +32,7 @@ services:
             - openctf_network
         volumes:
             - ./backend:/app
+            - /var/run/docker.sock:/var/run/docker.sock
         environment:
             ADDR: :8000
         env_file:

@@ -69,7 +69,7 @@ func (lq listQuery) matches(c challenge, solved, withAuthor bool) bool {
 		lq.min != nil && c.Points < *lq.min,
 		lq.max != nil && c.Points > *lq.max,
 		lq.fresh && c.Solves != 0,
-		lq.remote && !filled(c.ConnectionInfo) && !filled(c.DockerImage),
+		lq.remote && !filled(c.ConnectionInfo) && !filled(c.InstanceImage),
 		lq.files && len(c.Files) == 0:
 		return false
 	}

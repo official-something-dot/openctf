@@ -55,7 +55,11 @@ func run() error {
 	}
 	slog.Info("loaded policies", "file", cfg.PolicyFile, "count", len(ps))
 
-	srv := httpserver.NewServer(cfg.Addr, httpserver.NewMux(pool, cfg, policy.NewEngine(ps)))
+	mux, err := httpserver.NewMux(ctx, pool, cfg, policy.NewEngine(ps))
+	if err != nil {
+		return err
+	}
+	srv := httpserver.NewServer(cfg.Addr, mux)
 	// this goroutine will wait for the server process is killed (SIGTERM/INT) and will shutdown the server gracefully
 	go func() {
 		<-ctx.Done()

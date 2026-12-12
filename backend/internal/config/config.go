@@ -3,18 +3,23 @@ package config
 
 import (
 	"errors"
+	"fmt"
 	"os"
+	"strconv"
 )
 
 // Config is the server configuration.
 type Config struct {
-	DatabaseURL   string // postgres://user:pass@host:5432/db
+	DatabaseURL   string
 	Addr          string
-	SecretKey     string // signs session cookies
-	AdminEmail    string // email for the admin user
-	AdminPassword string // default password for the admin user
-	FilesDir      string // directory challenge files are stored in
-	PolicyFile    string // PBAC policy JSON, relative to the working directory
+	SecretKey     string
+	AdminEmail    string
+	AdminPassword string
+	FilesDir      string
+	PolicyFile    string
+	HostType      string
+	InstanceHost  string
+	MaxInstances  int
 	PlayerName    string
 	PlayerPass    string
 }
@@ -30,9 +35,16 @@ func Load() (Config, error) {
 		AdminPassword: os.Getenv("ADMIN_PASSWORD"),
 		PolicyFile:    env("POLICY_FILE", "internal/policies/default.json"),
 		FilesDir:      env("FILES_DIR", "./data/files"),
+		HostType:      env("HOST_TYPE", "docker"),
+		InstanceHost:  env("INSTANCE_HOST", "localhost"),
 		PlayerName:    os.Getenv("OCTF_USER"),
 		PlayerPass:    os.Getenv("OCTF_PASS"),
 	}
+	maxInstances, err := envInt("MAX_INSTANCES", 3)
+	if err != nil {
+		return cfg, err
+	}
+	cfg.MaxInstances = maxInstances
 	if cfg.DatabaseURL == "" {
 		return cfg, errors.New("DATABASE_URL must be set")
 	}
@@ -53,4 +65,18 @@ func env(key, fallback string) string {
 		return v
 	}
 	return fallback
+}
+
+// envInt reads key as a positive integer, or returns fallback when it is unset.
+// A value that is set but invalid is an error, so a typo can't silently change a limit.
+func envInt(key string, fallback int) (int, error) {
+	v := os.Getenv(key)
+	if v == "" {
+		return fallback, nil
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil || n < 1 {
+		return 0, fmt.Errorf("%s must be a positive integer, got %q", key, v)
+	}
+	return n, nil
 }

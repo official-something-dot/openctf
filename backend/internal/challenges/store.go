@@ -27,8 +27,8 @@ type challenge struct {
 	Solves         int        `json:"solves"`
 	ConnectionInfo *string    `json:"connection_info,omitempty"`
 	Files          []string   `json:"files"`
-	DockerImage    *string    `json:"docker_image,omitempty"`
-	DockerPort     int        `json:"docker_port"`
+	InstanceImage  *string    `json:"instance_image,omitempty"`
+	InstancePort   int        `json:"instance_port"`
 	IsVisible      bool       `json:"is_visible"`
 	CreatedByID    *uuid.UUID `json:"created_by_id,omitempty"`
 	UpdatedAt      time.Time  `json:"updated_at"`
@@ -52,8 +52,8 @@ func (c challenge) resource() policy.Resource {
 
 func fromChallenge(c dbgen.Challenge) challenge {
 	var port int
-	if c.DockerPort != nil {
-		port = int(*c.DockerPort)
+	if c.InstancePort != nil {
+		port = int(*c.InstancePort)
 	}
 	return challenge{
 		ID:             c.ID,
@@ -65,8 +65,8 @@ func fromChallenge(c dbgen.Challenge) challenge {
 		Difficulty:     c.Difficulty,
 		Solves:         int(c.Solves),
 		ConnectionInfo: c.ConnectionInfo,
-		DockerImage:    c.DockerImage,
-		DockerPort:     port,
+		InstanceImage:  c.InstanceImage,
+		InstancePort:   port,
 		IsVisible:      c.IsVisible,
 		CreatedByID:    c.CreatedByID,
 		UpdatedAt:      c.UploadedAt,

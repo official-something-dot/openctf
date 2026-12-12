@@ -100,7 +100,7 @@ The deny statements:
 | Statement           | Actions                                                       | Denies when                                           |
 |---------------------|---------------------------------------------------------------|-------------------------------------------------------|
 | DenyBanned          | * except user:read_public, team:read_public                   | the subject is banned                                 |
-| DenyBannedTeam      | challenge:submit, instance:start, team:update, team:kick, team:transfer_captain, team:leave, team:delete | the subject's team is banned (player routes only) |
+| DenyBannedTeam      | challenge:submit, instance:start, instance:extend, team:update, team:kick, team:transfer_captain, team:leave, team:delete | the subject's team is banned (player routes only) |
 | NoJoinBannedTeam    | team:join                                                     | the team being joined is banned                       |
 | NoSelfRoleChange    | user:set_role, user:ban, user:delete                          | the target user is the subject                        |
 | KeepLastAdmin       | user:set_role, user:ban, user:delete                          | the target is an admin and there is only one          |

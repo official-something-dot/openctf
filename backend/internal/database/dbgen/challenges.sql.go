@@ -12,7 +12,7 @@ import (
 )
 
 const findChallengeByFlag = `-- name: FindChallengeByFlag :one
-SELECT id, title, description, author, points, category, difficulty, solves, connection_info, flags, docker_image, docker_port, is_visible, created_by_id, uploaded_at FROM challenges
+SELECT id, title, description, author, points, category, difficulty, solves, connection_info, flags, instance_image, instance_port, is_visible, created_by_id, uploaded_at, instance_memory_mb, instance_cpu_millis, instance_pids_limit FROM challenges
 WHERE is_visible AND ($1::uuid IS NULL OR id = $1)
   AND flags @> jsonb_build_array($2::text)
 `
@@ -37,17 +37,20 @@ func (q *Queries) FindChallengeByFlag(ctx context.Context, arg FindChallengeByFl
 		&i.Solves,
 		&i.ConnectionInfo,
 		&i.Flags,
-		&i.DockerImage,
-		&i.DockerPort,
+		&i.InstanceImage,
+		&i.InstancePort,
 		&i.IsVisible,
 		&i.CreatedByID,
 		&i.UploadedAt,
+		&i.InstanceMemoryMb,
+		&i.InstanceCpuMillis,
+		&i.InstancePidsLimit,
 	)
 	return i, err
 }
 
 const getChallenge = `-- name: GetChallenge :one
-SELECT id, title, description, author, points, category, difficulty, solves, connection_info, flags, docker_image, docker_port, is_visible, created_by_id, uploaded_at FROM challenges
+SELECT id, title, description, author, points, category, difficulty, solves, connection_info, flags, instance_image, instance_port, is_visible, created_by_id, uploaded_at, instance_memory_mb, instance_cpu_millis, instance_pids_limit FROM challenges
 WHERE id = $1 AND ($2::bool OR is_visible)
 `
 
@@ -70,11 +73,14 @@ func (q *Queries) GetChallenge(ctx context.Context, arg GetChallengeParams) (Cha
 		&i.Solves,
 		&i.ConnectionInfo,
 		&i.Flags,
-		&i.DockerImage,
-		&i.DockerPort,
+		&i.InstanceImage,
+		&i.InstancePort,
 		&i.IsVisible,
 		&i.CreatedByID,
 		&i.UploadedAt,
+		&i.InstanceMemoryMb,
+		&i.InstanceCpuMillis,
+		&i.InstancePidsLimit,
 	)
 	return i, err
 }
@@ -152,7 +158,7 @@ func (q *Queries) ListChallengeFiles(ctx context.Context, arg ListChallengeFiles
 }
 
 const listChallenges = `-- name: ListChallenges :many
-SELECT id, title, description, author, points, category, difficulty, solves, connection_info, flags, docker_image, docker_port, is_visible, created_by_id, uploaded_at FROM challenges
+SELECT id, title, description, author, points, category, difficulty, solves, connection_info, flags, instance_image, instance_port, is_visible, created_by_id, uploaded_at, instance_memory_mb, instance_cpu_millis, instance_pids_limit FROM challenges
 WHERE $1::bool OR is_visible
 ORDER BY category, points, title
 `
@@ -178,11 +184,14 @@ func (q *Queries) ListChallenges(ctx context.Context, includeHidden bool) ([]Cha
 			&i.Solves,
 			&i.ConnectionInfo,
 			&i.Flags,
-			&i.DockerImage,
-			&i.DockerPort,
+			&i.InstanceImage,
+			&i.InstancePort,
 			&i.IsVisible,
 			&i.CreatedByID,
 			&i.UploadedAt,
+			&i.InstanceMemoryMb,
+			&i.InstanceCpuMillis,
+			&i.InstancePidsLimit,
 		); err != nil {
 			return nil, err
 		}

@@ -18,7 +18,7 @@
         "sid": "DenyBannedTeam",
         "effect": "deny",
         "subjects": ["*"],
-        "actions": ["challenge:submit", "instance:start", "team:update", "team:kick", "team:transfer_captain", "team:leave", "team:delete"],
+        "actions": ["challenge:submit", "instance:start", "instance:extend", "team:update", "team:kick", "team:transfer_captain", "team:leave", "team:delete"],
         "resources": ["/api/challenges/*", "/api/teams/mine", "/api/teams/mine/*"],
         "conditions": [
           { "operator": "Equals", "key": "subject.team_banned", "value": true }

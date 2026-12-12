@@ -66,13 +66,15 @@ Members of a banned team can still read their team (`GET /api/teams/mine`), but 
 
 ## Instances
 
-| Status | Method   | Path                                       | Who             | Purpose                         |
+A challenge with an `instance_image` gets one container per team, started on demand. An instance object is `{"host","port","expires_at"}`: `host` is `INSTANCE_HOST`, `port` is the host port Docker assigned, and `expires_at` is RFC 3339. Every route needs a logged-in user in a team (`400` otherwise) and, through the policies, a running CTF. See [Instances](instances.md) for lifetimes, limits and clean-up.
+
+| Status | Method   | Path                                       | Who             | Request → Response              |
 | ------ | -------- | ------------------------------------------ | --------------- | ------------------------------- |
-| 📝     | `GET`    | `/api/challenges/{cid}/instance`           | instance:read   | Info about your team's instance |
-| 📝     | `POST`   | `/api/challenges/{cid}/instance`           | instance:start  | Start your team's instance      |
+| ✅     | `GET`    | `/api/challenges/{cid}/instance`           | instance:read   | Instance object. `404` when the team has no live instance |
+| ✅     | `POST`   | `/api/challenges/{cid}/instance`           | instance:start  | `201` instance object, valid for 30 minutes. Starting while an instance runs returns it with its current expiry. `404` when the challenge doesn't exist or has no instance, `409` when the team is at `MAX_INSTANCES` |
 | 📝     | `POST`   | `/api/challenges/{cid}/instance/reset`     | instance:reset  | Restart your team's instance    |
-| 📝     | `POST`   | `/api/challenges/{cid}/instance/extend`    | instance:extend | Push the expiry time back       |
-| 📝     | `DELETE` | `/api/challenges/{cid}/instance`           | instance:stop   | Stop your team's instance       |
+| ✅     | `POST`   | `/api/challenges/{cid}/instance/extend`    | instance:extend | `{"expires_at"}`. Adds 30 minutes, capped at 2 hours from now. `404` when there is no live instance |
+| ✅     | `DELETE` | `/api/challenges/{cid}/instance`           | instance:stop   | `204`, no body. Removes the container and frees the team's slot |
 
 ## Scoreboard
 

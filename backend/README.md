@@ -18,5 +18,6 @@ For requirements, configuration and running without Docker, see [Getting started
 | [API reference](docs/api.md)             | Every endpoint, who may call it, and what it takes and returns               |
 | [Adding an API](docs/adding-an-api.md)   | Conventions and a walkthrough for adding a new route                         |
 | [Changing SQL](docs/database.md)         | sqlc queries, generated code and migrations                                  |
+| [Instances](docs/instances.md)           | Per-team challenge containers: lifetimes, limits, isolation and clean-up     |
 | [PBAC](docs/policies.md)                 | How permission checks work, the policy file format, actions and default rules |
 | [Layout](docs/layout.md)                 | What lives in each directory under `cmd/` and `internal/`                    |

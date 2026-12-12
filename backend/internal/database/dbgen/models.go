@@ -11,21 +11,24 @@ import (
 )
 
 type Challenge struct {
-	ID             uuid.UUID
-	Title          string
-	Description    *string
-	Author         *string
-	Points         int32
-	Category       string
-	Difficulty     string
-	Solves         int32
-	ConnectionInfo *string
-	Flags          []byte
-	DockerImage    *string
-	DockerPort     *int32
-	IsVisible      bool
-	CreatedByID    *uuid.UUID
-	UploadedAt     time.Time
+	ID                uuid.UUID
+	Title             string
+	Description       *string
+	Author            *string
+	Points            int32
+	Category          string
+	Difficulty        string
+	Solves            int32
+	ConnectionInfo    *string
+	Flags             []byte
+	InstanceImage     *string
+	InstancePort      *int32
+	IsVisible         bool
+	CreatedByID       *uuid.UUID
+	UploadedAt        time.Time
+	InstanceMemoryMb  *int32
+	InstanceCpuMillis *int32
+	InstancePidsLimit *int32
 }
 
 type ChallengeFile struct {
@@ -34,6 +37,12 @@ type ChallengeFile struct {
 	Filename    string
 	Filepath    string
 	UploadedAt  time.Time
+}
+
+type Instance struct {
+	TeamID      uuid.UUID
+	ChallengeID uuid.UUID
+	ExpiresAt   time.Time
 }
 
 type RefreshToken struct {
