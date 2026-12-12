@@ -19,14 +19,5 @@ http://localhost:8000.
 
 ## Documentation
 
-- [Getting started](docs/getting-started.md): accounts, seed data, the checks
-  and the tests.
-- [Layout](docs/layout.md): what each folder holds, and how login, live updates
-  and themes work.
-- [Adding a page](docs/adding-a-page.md): where a new page, API call, button or
-  admin page goes.
-- [Code style and styling](docs/styling.md): Svelte, Tailwind, spacing, corners
-  and buttons.
-- [Testing](docs/testing.md): what the browser tests cover.
-- [Admin](docs/admin.md): the admin pages, and what the backend does not support
-  yet.
+The code layout, how to add a page, the styling rules and the tests are in the
+[frontend guide](https://openctf.no/contributing/frontend/).
