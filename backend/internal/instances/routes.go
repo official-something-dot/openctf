@@ -24,6 +24,10 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/challenges/{cid}/instance", h.a.Optional(h.start))
 	mux.HandleFunc("DELETE /api/challenges/{cid}/instance", h.a.Optional(h.stop))
 	mux.HandleFunc("POST /api/challenges/{cid}/instance/extend", h.a.Optional(h.extend))
+
+	// Admin Routes
+	mux.HandleFunc("GET /api/admin/instances", h.a.Authorise(policy.InstanceRead, h.adminGet))
+	mux.HandleFunc("DELETE /api/admin/instances/{team}/{cid}", h.a.Authorise(policy.InstanceStop, h.adminStop))
 }
 
 func target(w http.ResponseWriter, r *http.Request, u *auth.User) (team, cid uuid.UUID, ok bool) {
@@ -175,6 +179,37 @@ func (h *Handler) stop(w http.ResponseWriter, r *http.Request, u *auth.User) {
 		return
 	}
 	// Container first: if removing it fails, the row stays and the reaper retries.
+	if err := h.rt.Stop(r.Context(), team, cid); err != nil && !errors.Is(err, ErrNotFound) {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	err := dbgen.New(h.pool).DeleteInstance(r.Context(), dbgen.DeleteInstanceParams{TeamID: team, ChallengeID: cid})
+	if err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// admin routes
+func (h *Handler) adminGet(w http.ResponseWriter, r *http.Request, u *auth.User) {
+	rows, err := dbgen.New(h.pool).ListLiveInstancesAdmin(r.Context())
+	if err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	httpx.JSON(w, http.StatusOK, rows)
+}
+
+func (h *Handler) adminStop(w http.ResponseWriter, r *http.Request, u *auth.User) {
+	team, ok := httpx.PathID(w, r, "team")
+	if !ok {
+		return
+	}
+	cid, ok := httpx.PathID(w, r, "cid")
+	if !ok {
+		return
+	}
 	if err := h.rt.Stop(r.Context(), team, cid); err != nil && !errors.Is(err, ErrNotFound) {
 		httpx.InternalError(w, r, err)
 		return

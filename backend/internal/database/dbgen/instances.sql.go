@@ -7,6 +7,7 @@ package dbgen
 
 import (
 	"context"
+	"time"
 
 	"uuid"
 )
@@ -144,6 +145,51 @@ func (q *Queries) ListLiveInstances(ctx context.Context) ([]ListLiveInstancesRow
 	for rows.Next() {
 		var i ListLiveInstancesRow
 		if err := rows.Scan(&i.TeamID, &i.ChallengeID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listLiveInstancesAdmin = `-- name: ListLiveInstancesAdmin :many
+SELECT i.team_id, t.name AS team_name,
+       i.challenge_id, c.title AS challenge_title,
+       i.expires_at
+FROM instances i
+JOIN teams t      ON t.id = i.team_id
+JOIN challenges c ON c.id = i.challenge_id
+WHERE i.expires_at > now()
+ORDER BY i.expires_at
+`
+
+type ListLiveInstancesAdminRow struct {
+	TeamID         uuid.UUID
+	TeamName       string
+	ChallengeID    uuid.UUID
+	ChallengeTitle string
+	ExpiresAt      time.Time
+}
+
+func (q *Queries) ListLiveInstancesAdmin(ctx context.Context) ([]ListLiveInstancesAdminRow, error) {
+	rows, err := q.db.Query(ctx, listLiveInstancesAdmin)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListLiveInstancesAdminRow
+	for rows.Next() {
+		var i ListLiveInstancesAdminRow
+		if err := rows.Scan(
+			&i.TeamID,
+			&i.TeamName,
+			&i.ChallengeID,
+			&i.ChallengeTitle,
+			&i.ExpiresAt,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

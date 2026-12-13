@@ -30,3 +30,13 @@ DELETE FROM instances WHERE expires_at <= now() RETURNING team_id, challenge_id;
 
 -- name: ListLiveInstances :many
 SELECT team_id, challenge_id FROM instances WHERE expires_at > now();
+
+-- name: ListLiveInstancesAdmin :many
+SELECT i.team_id, t.name AS team_name,
+       i.challenge_id, c.title AS challenge_title,
+       i.expires_at
+FROM instances i
+JOIN teams t      ON t.id = i.team_id
+JOIN challenges c ON c.id = i.challenge_id
+WHERE i.expires_at > now()
+ORDER BY i.expires_at;

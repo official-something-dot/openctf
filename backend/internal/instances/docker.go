@@ -302,7 +302,8 @@ func (d *dockerRuntime) Stop(ctx context.Context, team, chall uuid.UUID) error {
 	}
 	for _, c := range existing.Items {
 		_, err := d.c.ContainerRemove(ctx, c.ID, client.ContainerRemoveOptions{Force: true})
-		if err != nil && !errdefs.IsNotFound(err) {
+		// Conflict: another Stop (the reaper, an admin) is already removing it.
+		if err != nil && !errdefs.IsNotFound(err) && !errdefs.IsConflict(err) {
 			return fmt.Errorf("remove %s: %w", c.ID, err)
 		}
 	}
