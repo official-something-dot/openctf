@@ -49,7 +49,7 @@
       onclick={() => ondifficulty(difficulty)}
     />
   </td>
-  <td class="td text-body font-bold text-pts text-center">{challenge.points}</td>
+  <td class="td text-body font-bold text-pts text-center tabular-nums">{challenge.points}</td>
   <td class="td text-xs text-dim text-center">
     <button
       onclick={() => onopen("solves")}
@@ -69,6 +69,6 @@
   <td class="td max-w-[14rem] truncate font-mono text-2xs text-dim" title={remote ?? undefined}>
     {remote ?? "—"}
   </td>
-  <td class="td text-xs text-dim text-center">{challenge.files?.length ?? 0}</td>
+  <td class="td text-xs text-dim text-center tabular-nums">{challenge.files?.length ?? 0}</td>
   <td class="td text-2xs text-dim whitespace-nowrap">{formatDateTime(challenge.updated_at)}</td>
 </tr>

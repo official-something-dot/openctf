@@ -11,8 +11,8 @@ test.describe("register form", () => {
 
   test("shows the length hints next to the labels", async ({ page }) => {
     await openPage(page, "/register");
-    await expect(page.getByText("5–32 characters")).toBeVisible();
-    await expect(page.getByText("At least 12 characters")).toBeVisible();
+    await expect(page.getByPlaceholder("5–32 characters")).toBeVisible();
+    await expect(page.getByPlaceholder("At least 12 characters")).toBeVisible();
   });
 
   test("a username under 5 characters is rejected, 5 is accepted", async ({ page }) => {

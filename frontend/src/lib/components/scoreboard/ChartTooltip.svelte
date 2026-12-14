@@ -18,7 +18,7 @@
         <span class="w-3 h-0.5 shrink-0 rounded-full bg-current"></span>
         <span class="max-w-40 truncate">{entry.name}</span>
       </div>
-      <span class="text-text font-bold">{entry.score}</span>
+      <span class="text-text font-bold tabular-nums">{entry.score}</span>
     </div>
   {/each}
 </div>

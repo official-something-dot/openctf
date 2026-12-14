@@ -44,7 +44,7 @@
               </a>
             {/if}
           </div>
-          <span title={exactTime(solve.solved_at)} class="text-label text-dim shrink-0">
+          <span title={exactTime(solve.solved_at)} class="text-label text-dim shrink-0 tabular-nums">
             {timeAgo(solve.solved_at)}
           </span>
         </div>

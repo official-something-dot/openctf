@@ -84,7 +84,7 @@
           <span class="text-body font-bold text-pts tabular-nums">
             +{solve.points}
           </span>
-          <span title={exactTime(solve.solved_at)} class="w-16 text-right text-label text-dim shrink-0">
+          <span title={exactTime(solve.solved_at)} class="w-16 text-right text-label text-dim shrink-0 tabular-nums">
             {timeAgo(solve.solved_at)}
           </span>
           <ChevronRight size="0.8125rem" class="text-faint shrink-0 transition-colors group-hover:text-accent" />

@@ -3,7 +3,7 @@
   import DifficultyBadge from "#components/ui/DifficultyBadge.svelte";
   import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
-  import { formatLabel, pad2 } from "#library/utils.js";
+  import { formatLabel } from "#library/utils.js";
 
   type Props = {
     challenge: Challenge;
@@ -36,8 +36,8 @@
     solved && "opacity-50",
   ]}
 >
-  <td class={["td text-label text-center w-9", solved ? "text-[var(--diff-easy)]" : "text-faint"]}>
-    {pad2(number)}
+  <td class={["td text-label text-center w-9 tabular-nums", solved ? "text-[var(--diff-easy)]" : "text-faint"]}>
+    {number}
   </td>
   <td class="td text-body text-muted-text font-medium">{challenge.title}</td>
   <td class="td text-center">
@@ -58,7 +58,7 @@
       {challenge.solves}
     </button>
   </td>
-  <td class="td text-body font-bold text-pts text-center">
+  <td class="td text-body font-bold text-pts text-center tabular-nums">
     {challenge.points}
   </td>
   <td class="td text-center">
