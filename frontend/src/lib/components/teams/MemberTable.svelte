@@ -67,7 +67,7 @@
       </div>
 
       <div class="flex items-center gap-2 w-40">
-        <div class="flex-1 h-1 rounded-full bg-background overflow-hidden">
+        <div class="flex-1 h-1 rounded-full bg-text/10 overflow-hidden">
           <div class="h-full rounded-full bg-accent" style="width: {share}%"></div>
         </div>
         <span class="text-2xs text-dim w-8 text-right tabular-nums">
@@ -75,7 +75,7 @@
         </span>
       </div>
 
-      <div class="w-14 text-right text-body font-bold text-pts tabular-nums">
+      <div class="w-14 text-right text-body font-medium text-pts tabular-nums">
         {member.score}
       </div>
 

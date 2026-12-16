@@ -193,7 +193,7 @@
         title="Customise layout"
         aria-label="Customise layout"
         aria-pressed={editing}
-        class={["icon-btn", editing && "text-accent bg-accent/20"]}
+        class={["icon-btn", editing && "text-strong bg-accent/15"]}
       >
         <LayoutDashboard size="1rem" />
       </button>

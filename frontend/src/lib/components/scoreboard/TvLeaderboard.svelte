@@ -35,14 +35,14 @@
               <Tag label="banned" tone="wrong" />
             {/if}
           </div>
-          <div class="h-1 rounded-full bg-background overflow-hidden">
+          <div class="h-1 rounded-full bg-text/10 overflow-hidden">
             <div
               class="h-full rounded-full bg-accent transition-[width] duration-500"
               style:width="{(team.score / leaderScore) * 100}%"
             ></div>
           </div>
         </div>
-        <span class="w-20 text-right text-xl font-bold text-pts tabular-nums"><Counter value={team.score} /></span>
+        <span class="w-20 text-right text-xl font-medium text-pts tabular-nums"><Counter value={team.score} /></span>
       </div>
     {:else}
       <div class="w-full flex-1 flex items-center justify-center text-body text-dim">No teams yet</div>

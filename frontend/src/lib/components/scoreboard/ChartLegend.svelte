@@ -1,7 +1,11 @@
 <script lang="ts">
   import type { Series } from "#components/scoreboard/ScoreChart.svelte";
 
-  let { series, hovered = $bindable() }: { series: Series[]; hovered: string | null } = $props();
+  let {
+    series,
+    featured,
+    hovered = $bindable(),
+  }: { series: Series[]; featured: Set<string>; hovered: string | null } = $props();
 </script>
 
 <div class="flex flex-wrap justify-end gap-x-4 gap-y-1 mb-6">
@@ -10,6 +14,7 @@
       class={[
         "flex items-center gap-2 text-label transition-opacity",
         hovered !== null && hovered !== team.id && "opacity-25",
+        hovered === null && !featured.has(team.id) && "opacity-60",
       ]}
       style:color={team.color}
       onmouseenter={() => (hovered = team.id)}

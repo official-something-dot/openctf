@@ -37,7 +37,7 @@
           <div class="text-label text-dim truncate">{toast.team}</div>
         {/if}
       </div>
-      <span class="text-xs font-bold text-pts tabular-nums shrink-0">
+      <span class="text-xs font-medium text-pts tabular-nums shrink-0">
         +{toast.points}
       </span>
     </div>

@@ -27,13 +27,13 @@
   );
 </script>
 
-<aside class="shrink-0 bg-background flex flex-col w-40 overflow-x-hidden overflow-y-auto py-4">
+<aside class="shrink-0 bg-chrome flex flex-col w-40 overflow-x-hidden overflow-y-auto py-2">
   {#each entries as { cat, label, total, pct, Icon, color } (cat)}
     <button
       onclick={() => onselect(cat)}
       style:--item-color={color}
       class={[
-        "group flex flex-col shrink-0 py-4 px-4 text-dim text-left w-full transition-colors hover:bg-text/4",
+        "group flex flex-col shrink-0 py-2 px-4 text-dim text-left w-full transition-colors hover:bg-text/4",
         activeCat === cat && "active",
       ]}
     >

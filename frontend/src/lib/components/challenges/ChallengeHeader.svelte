@@ -22,8 +22,6 @@
     { id: "solves", label: "Solves" },
   ] as const;
 
-  let catColor = $derived(`var(--cat-${challenge.category}, var(--muted-text))`);
-  let diffColor = $derived(`var(--diff-${challenge.difficulty.toLowerCase()}, var(--muted-text))`);
   let CatIcon = $derived(CATEGORY_ICONS[challenge.category]);
 </script>
 
@@ -41,22 +39,18 @@
     <button
       onclick={() => onfilter({ cat: challenge.category })}
       title="Show all {formatLabel(challenge.category)} challenges"
-      class="pill font-medium transition-opacity hover:opacity-75"
-      style="color:{catColor};
-        background:color-mix(in srgb, {catColor} 10%, transparent)"
+      class="pill rounded gap-1.5 px-2.5 font-medium transition-opacity hover:opacity-75 cat-{challenge.category}"
     >
       {#if CatIcon}<CatIcon size="0.75rem" />{/if}
       {formatLabel(challenge.category)}
     </button>
-    <span class="pill font-bold text-pts bg-pts/10 tabular-nums">
+    <span class="pill rounded gap-1.5 px-2.5 font-medium text-pts bg-text/6 tabular-nums">
       {challenge.points} pts
     </span>
     <button
       onclick={() => onfilter({ diff: [challenge.difficulty.toLowerCase()] })}
       title="Show all {formatLabel(challenge.difficulty)} challenges"
-      class="pill font-medium transition-opacity hover:opacity-75"
-      style="color:{diffColor};
-        background:color-mix(in srgb, {diffColor} 10%, transparent)"
+      class="pill rounded gap-1.5 px-2.5 font-medium transition-opacity hover:opacity-75 diff-{challenge.difficulty.toLowerCase()}"
     >
       {formatLabel(challenge.difficulty)}
     </button>
@@ -64,13 +58,16 @@
       <button
         onclick={() => onfilter({ author: challenge.author })}
         title="Show challenges by {challenge.author}"
-        class="pill text-soft transition-colors hover:text-text hover:bg-text/10"
+        class="pill rounded gap-1.5 px-2.5 text-soft transition-colors hover:text-text hover:bg-text/10"
       >
         <User size="0.6875rem" />
         {challenge.author}
       </button>
     {/if}
-    <button onclick={() => (tab = "solves")} class="pill text-soft transition-colors hover:text-text hover:bg-text/10">
+    <button
+      onclick={() => (tab = "solves")}
+      class="pill rounded gap-1.5 px-2.5 text-soft transition-colors hover:text-text hover:bg-text/10"
+    >
       <Users size="0.6875rem" />
       {challenge.solves}
       {challenge.solves === 1 ? "solve" : "solves"}
@@ -83,7 +80,7 @@
         onclick={() => (tab = id)}
         class="flex items-center px-4 py-1 rounded-full text-label tracking-caps
           transition-colors
-          {tab === id ? 'text-text bg-accent/20' : 'text-dim bg-transparent hover:text-soft'}"
+          {tab === id ? 'text-strong bg-accent/15' : 'text-dim bg-transparent hover:text-soft'}"
       >
         {label}
       </button>

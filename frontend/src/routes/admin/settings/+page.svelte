@@ -6,9 +6,9 @@
   let { data }: PageProps = $props();
 </script>
 
-<svelte:head><title>Admin | Config</title></svelte:head>
+<svelte:head><title>Admin | Settings</title></svelte:head>
 
-<AdminPage title="Config">
+<AdminPage title="Settings">
   <Customiser
     settings={data.settings}
     user={data.user}

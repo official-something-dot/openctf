@@ -83,7 +83,7 @@
     onsubmit={submit}
     data-form-type="other"
     class="flex items-center gap-2 rounded-md bg-background transition-colors
-      {result && !result.ok ? 'ring-1 ring-wrong/60' : 'focus-within:ring-1 focus-within:ring-accent/60'} {large
+      {result && !result.ok ? 'ring-1 ring-wrong/60' : 'focus-within:ring-2 focus-within:ring-accent'} {large
       ? 'h-10 pl-4 pr-2'
       : 'h-9 pl-4 pr-1'}"
   >
@@ -109,7 +109,7 @@
         "duration-150 disabled:cursor-default",
         result?.ok && "bg-correct-dark text-white",
         result && !result.ok && "bg-wrong-dark text-white",
-        !result && flag && "bg-accent text-white hover:bg-accent-dark",
+        !result && flag && "bg-accent text-on-accent hover:bg-accent-dark",
         !result && !flag && "bg-text/6 text-dim",
         large ? "size-7.5" : "size-6.5",
       ]}

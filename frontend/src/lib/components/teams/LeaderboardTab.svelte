@@ -31,14 +31,14 @@
         animate:flip={flipParams()}
         href={mine ? "/teams" : `/teams/scout?team=${team.id}`}
         class="list-row transition-colors
-           hover:bg-text/4 {mine ? 'bg-accent/5' : ''}"
+           hover:bg-text/4 {mine ? 'bg-text/10 shadow-[inset_2px_0_0_var(--accent-color)]' : ''}"
       >
         <span class={["w-7 text-center text-xs font-bold tabular-nums", listRankClass(team.rank)]}>
           {team.rank}
         </span>
         <Avatar name={team.name} size="lg" />
         <div class="flex-1 min-w-0 flex items-center gap-2">
-          <span class="text-body font-medium truncate {mine ? 'text-accent' : 'text-muted-text'}">
+          <span class="text-body font-medium truncate {mine ? 'text-strong' : 'text-muted-text'}">
             {team.name}
           </span>
           {#if mine}
@@ -53,7 +53,7 @@
           {team.member_count}
           {team.member_count === 1 ? "member" : "members"}
         </span>
-        <span class="w-16 text-right text-body font-bold text-pts tabular-nums">
+        <span class="w-16 text-right text-body font-medium text-pts tabular-nums">
           <Counter value={team.score} />
         </span>
       </a>

@@ -27,9 +27,6 @@
   let openId = $state<string | null>(null);
   let openTab = $state<"overview" | "solves">("overview");
 
-  let visibleCount = $derived(data.challenges.filter((c) => c.is_visible).length);
-  let totalPoints = $derived(data.challenges.reduce((sum, c) => sum + c.points, 0));
-  let totalSolves = $derived(data.challenges.reduce((sum, c) => sum + c.solves, 0));
   let solved = $derived(new Set(data.solvedIds));
   let params = $derived(challengeQuery({ ...filter, q: query }));
   let list = remote({
@@ -40,6 +37,9 @@
     load: api.adminChallenges,
     failure: "Could not load challenges",
   });
+  let visibleCount = $derived(data.challenges.filter((c) => c.is_visible).length);
+  let totalPoints = $derived(data.challenges.reduce((sum, c) => sum + c.points, 0));
+  let totalSolves = $derived(data.challenges.reduce((sum, c) => sum + c.solves, 0));
   let shown = $derived(
     (list.rows ?? data.challenges).filter((c) => visibility === null || c.is_visible === visibility),
   );
@@ -67,37 +67,38 @@
 <svelte:head><title>Admin | Challenges</title></svelte:head>
 
 <AdminPage title="Challenges">
-  <div class="flex flex-wrap items-center gap-2 text-xs">
-    <span class="pill text-soft">{data.challenges.length} total</span>
-    <span class="pill text-correct bg-correct/10">{visibleCount} visible</span>
-    <span class="pill text-dim">{data.challenges.length - visibleCount} hidden</span>
-    <span class="pill font-bold text-pts bg-pts/10 tabular-nums">{totalPoints} pts</span>
-    <span class="pill text-soft">{totalSolves} solves</span>
+  <div class="flex flex-wrap items-center gap-4">
+    <FilterMenu
+      challenges={data.challenges}
+      {filter}
+      shown={shown.length}
+      keepCategory={false}
+      onchange={(next) => (filter = next)}
+    />
+    <SearchInput bind:value={query} placeholder="Search title or author" class="flex-1 min-w-56" />
+    <SegmentedControl options={VISIBILITIES} value={visibility} onchange={(value) => (visibility = value)} />
   </div>
 
-  <section class="card p-4 flex flex-col gap-4">
-    <div class="flex flex-wrap items-center gap-4">
-      <FilterMenu
-        challenges={data.challenges}
-        {filter}
-        shown={shown.length}
-        keepCategory={false}
-        onchange={(next) => (filter = next)}
-      />
-      <SearchInput bind:value={query} placeholder="Search title or author" class="flex-1 min-w-[12rem]" />
-      <SegmentedControl
-        options={VISIBILITIES}
-        value={visibility}
-        onchange={(value) => (visibility = value)}
-        class="w-[15rem]"
-      />
+  <section class="card overflow-hidden">
+    <div class="card-header">
+      <div class="card-title">All challenges</div>
+      <div class="flex flex-wrap items-center justify-end gap-2 text-xs">
+        <span class="pill text-correct bg-correct/10">{visibleCount} visible</span>
+        <span class="pill text-dim">{data.challenges.length - visibleCount} hidden</span>
+        <span class="pill font-medium text-pts bg-text/6 tabular-nums">{totalPoints} pts</span>
+        <span class="pill text-soft">{totalSolves} solves</span>
+        <span class="ml-2 text-label text-dim tabular-nums">{shown.length} / {data.challenges.length}</span>
+      </div>
     </div>
 
     {#if shown.length === 0}
-      <EmptyState>No challenges found</EmptyState>
+      <EmptyState divided>No challenges found</EmptyState>
     {:else}
       <div class="overflow-x-auto">
-        <table class="w-full min-w-[56rem] border-separate border-spacing-x-0 border-spacing-y-0.5">
+        <table
+          class="w-full min-w-[56rem] border-separate border-spacing-0 [&_th:first-child]:pl-5 [&_td:first-child]:pl-5
+            [&_th:last-child]:pr-5 [&_td:last-child]:pr-5"
+        >
           <thead>
             <tr>
               <th class="th text-left">Title</th>
@@ -111,10 +112,7 @@
               <th class="th text-left">Updated</th>
             </tr>
           </thead>
-          <tbody
-            class="[&>tr:first-child>td:first-child]:rounded-tl-lg [&>tr:first-child>td:last-child]:rounded-tr-lg
-                [&>tr:last-child>td:first-child]:rounded-bl-lg [&>tr:last-child>td:last-child]:rounded-br-lg"
-          >
+          <tbody>
             {#each shown as challenge (challenge.id)}
               <AdminChallengeRow
                 {challenge}
@@ -128,11 +126,11 @@
         </table>
       </div>
     {/if}
-
-    {#if list.error}
-      <div class="text-xs text-wrong">{list.error}</div>
-    {/if}
   </section>
+
+  {#if list.error}
+    <div class="text-xs text-wrong">{list.error}</div>
+  {/if}
 </AdminPage>
 
 {#if openChallenge}

@@ -6,7 +6,7 @@
 
 <div
   class={[
-    "flex items-center justify-center shrink-0 bg-accent/10 font-bold text-accent",
+    "flex items-center justify-center shrink-0 bg-text/10 font-bold text-[oklch(from_var(--accent-color)_calc(l+0.05)_c_h)]",
     size === "xs" && "w-6 h-6 text-2xs rounded",
     size === "sm" && "w-7 h-7 text-label rounded",
     size === "md" && "w-8 h-8 text-xs rounded-md",

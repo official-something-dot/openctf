@@ -1,7 +1,7 @@
 <script lang="ts">
   import { scale } from "svelte/transition";
   import { outsideClick } from "#library/ui/dismiss.js";
-  import { morph } from "#library/ui/morph.js";
+  import { dropdown } from "#library/ui/motion.js";
   import { Check, ChevronDown } from "lucide-svelte";
 
   let {
@@ -61,7 +61,7 @@
     aria-labelledby="filter-author-label"
     class="flex items-center justify-between gap-2 w-full h-8 pl-2 pr-4 rounded-md bg-background
       text-xs text-left transition-colors
-      {open ? 'ring-1 ring-accent/60' : 'hover:bg-text/4'}
+      {open ? 'bg-text/10' : 'hover:bg-text/4'}
       {selected ? 'text-text' : 'text-dim'}"
   >
     <span class="truncate">{selected ?? "Any author"}</span>
@@ -72,11 +72,11 @@
   </button>
   {#if open}
     <ul
-      transition:morph={{ duration: 160 }}
+      transition:dropdown
       role="listbox"
       aria-labelledby="filter-author-label"
       class="absolute left-0 right-0 top-full z-10 mt-1 mb-0 mx-0 p-1 list-none max-h-48 overflow-y-auto
-        rounded-md bg-elevated shadow-lg shadow-black/30"
+        rounded-lg bg-elevated shadow-lg shadow-black/30"
     >
       {#each options as author, i (author ?? "")}
         {@const chosen = selected === author}
@@ -86,8 +86,8 @@
           onclick={() => pick(author)}
           onkeydown={() => {}}
           onpointermove={() => (highlighted = i)}
-          class="flex items-center justify-between gap-2 px-2 py-2 rounded-inset text-xs cursor-pointer
-            {i === highlighted ? 'bg-accent/20 text-text' : 'text-soft'}"
+          class="flex items-center justify-between gap-2 px-2 py-2 rounded-md text-xs cursor-pointer
+            {i === highlighted ? 'bg-text/10 text-strong' : 'text-soft'}"
         >
           <span class="truncate">{author ?? "Any author"}</span>
           {#if chosen}<span class="inline-flex shrink-0 text-accent" in:scale={{ start: 0.5, duration: 150 }}>

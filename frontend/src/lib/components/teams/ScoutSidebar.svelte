@@ -47,10 +47,8 @@
       <button
         onclick={() => pick(team.id)}
         class={[
-          "w-full flex items-center gap-4 px-4 py-4 border-0 border-l-2 border-solid text-left transition-colors",
-          team.id === highlighted
-            ? "bg-accent/10 border-l-accent"
-            : "bg-transparent border-l-transparent hover:bg-text/4",
+          "w-full flex items-center gap-4 px-4 py-4 text-left transition-colors",
+          team.id === highlighted ? "bg-accent/15" : "hover:bg-text/4",
         ]}
       >
         <span class="w-6 text-center text-label font-bold tabular-nums text-dim">
@@ -59,21 +57,21 @@
         <Avatar name={team.name} size="md" />
         <span class="block flex-1 min-w-0">
           <span class="flex items-center gap-2 min-w-0">
-            <span class="text-body truncate {own ? 'text-accent' : 'text-muted-text'}">{team.name}</span>
+            <span class="text-body truncate {own ? 'text-strong' : 'text-muted-text'}">{team.name}</span>
             {#if team.banned}<Tag label="banned" tone="wrong" />{/if}
           </span>
           {#if myTeam}
             <span
               class={[
                 "block text-label",
-                own ? "text-dim" : { "text-dim": diff === 0, "text-wrong/80": diff > 0, "text-correct/80": diff < 0 },
+                own ? "text-dim" : { "text-dim": diff === 0, "text-wrong": diff > 0, "text-correct": diff < 0 },
               ]}
             >
               {own ? "your team" : standing(diff)}
             </span>
           {/if}
         </span>
-        <span class="text-xs font-bold text-pts tabular-nums">
+        <span class="text-xs font-medium text-pts tabular-nums">
           {team.score}
         </span>
       </button>

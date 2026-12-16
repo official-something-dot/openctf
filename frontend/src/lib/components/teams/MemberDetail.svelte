@@ -33,7 +33,7 @@
         {member.username}
       </h1>
       <div class="flex flex-wrap items-center gap-2 mt-2">
-        <span class="pill font-bold text-pts bg-pts/10 tabular-nums">
+        <span class="pill font-medium text-pts bg-text/6 tabular-nums">
           {member.score} pts
         </span>
         <span class="pill text-soft">
@@ -81,7 +81,7 @@
               {formatLabel(solve.category)}
             </div>
           </div>
-          <span class="text-body font-bold text-pts tabular-nums">
+          <span class="text-body font-medium text-pts tabular-nums">
             +{solve.points}
           </span>
           <span title={exactTime(solve.solved_at)} class="w-16 text-right text-label text-dim shrink-0 tabular-nums">

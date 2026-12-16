@@ -27,19 +27,22 @@
       <a
         href={mine ? "/scoreboard" : `/teams/scout?team=${team.id}`}
         aria-current={mine ? "true" : undefined}
-        class={["list-row transition-colors snap-start", mine ? "bg-accent/5" : "hover:bg-text/4"]}
+        class={[
+          "list-row transition-colors snap-start",
+          mine ? "bg-text/10 shadow-[inset_2px_0_0_var(--accent-color)]" : "hover:bg-text/4",
+        ]}
       >
         <span class="w-6 text-label font-bold text-dim tabular-nums">#{team.rank}</span>
         <Avatar name={team.name} size="lg" />
-        <span class={["flex-1 min-w-0 truncate text-body", mine ? "text-accent font-medium" : "text-muted-text"]}>
+        <span class={["flex-1 min-w-0 truncate text-body", mine ? "text-strong font-medium" : "text-muted-text"]}>
           {team.name}
         </span>
         {#if !mine}
-          <span class={["text-label tabular-nums", gap > 0 ? "text-wrong/80" : "text-correct/80"]}>
+          <span class={["text-label tabular-nums", gap > 0 ? "text-wrong" : "text-correct"]}>
             {gap > 0 ? `+${gap}` : gap}
           </span>
         {/if}
-        <span class="w-12 text-right text-body font-bold text-pts tabular-nums">{team.score}</span>
+        <span class="w-12 text-right text-body font-medium text-pts tabular-nums">{team.score}</span>
       </a>
     {:else}
       <div class="px-5 py-6 border-t border-text/5 text-center text-xs text-dim">Not ranked yet</div>

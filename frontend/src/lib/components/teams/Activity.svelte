@@ -48,7 +48,7 @@
               {entry.challenge}
             </a>
           </div>
-          <span class="text-xs font-bold text-pts tabular-nums">
+          <span class="text-xs font-medium text-pts tabular-nums">
             +{entry.points}
           </span>
           <span title={exactTime(entry.solved_at)} class="text-label text-faint w-16 text-right shrink-0 tabular-nums">

@@ -2,7 +2,7 @@
   import { Trophy } from "lucide-svelte";
 </script>
 
-<span class="pill font-medium text-accent bg-accent/10">
+<span class="pill font-medium text-strong bg-text/10">
   <Trophy size="0.75rem" />
   Final
 </span>

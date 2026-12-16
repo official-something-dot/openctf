@@ -95,7 +95,7 @@
     </div>
   {/if}
 
-  <div class="w-16 text-right text-body font-bold text-pts tabular-nums">
+  <div class="w-16 text-right text-body font-medium text-pts tabular-nums">
     {team.score}
   </div>
 

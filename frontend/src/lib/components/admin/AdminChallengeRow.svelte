@@ -22,8 +22,8 @@
   );
 </script>
 
-<tr class={["[&>td]:bg-elevated", !challenge.is_visible && "opacity-60"]}>
-  <td class="td">
+<tr class={["[&>td]:border-t [&>td]:border-text/5", !challenge.is_visible && "opacity-60"]}>
+  <td class="td py-2">
     <button onclick={() => onopen("overview")} class="text-left text-body text-muted-text font-medium hover:text-text">
       {challenge.title}
     </button>
@@ -31,7 +31,7 @@
       <div class="text-2xs text-dim">{challenge.author}</div>
     {/if}
   </td>
-  <td class="td text-center">
+  <td class="td py-2 text-center">
     <button
       onclick={() => oncategory(challenge.category)}
       title="Only show {formatLabel(challenge.category)}"
@@ -41,7 +41,7 @@
       <CategoryBadge category={challenge.category} icon />
     </button>
   </td>
-  <td class="td text-center">
+  <td class="td py-2 text-center">
     <DifficultyBadge
       difficulty={challenge.difficulty}
       title="Only show {formatLabel(challenge.difficulty)}"
@@ -49,8 +49,8 @@
       onclick={() => ondifficulty(difficulty)}
     />
   </td>
-  <td class="td text-body font-bold text-pts text-center tabular-nums">{challenge.points}</td>
-  <td class="td text-xs text-dim text-center">
+  <td class="td py-2 text-body font-medium text-pts text-center tabular-nums">{challenge.points}</td>
+  <td class="td py-2 text-xs text-dim text-center">
     <button
       onclick={() => onopen("solves")}
       title="See who solved {challenge.title}"
@@ -59,16 +59,16 @@
       {challenge.solves}
     </button>
   </td>
-  <td class="td text-center">
+  <td class="td py-2 text-center">
     {#if challenge.is_visible}
       <Tag label="Visible" tone="correct" />
     {:else}
       <Tag label="Hidden" tone="muted" />
     {/if}
   </td>
-  <td class="td max-w-[14rem] truncate font-mono text-2xs text-dim" title={remote ?? undefined}>
+  <td class="td py-2 max-w-[14rem] truncate font-mono text-2xs text-dim" title={remote ?? undefined}>
     {remote ?? "—"}
   </td>
-  <td class="td text-xs text-dim text-center tabular-nums">{challenge.files?.length ?? 0}</td>
-  <td class="td text-2xs text-dim whitespace-nowrap">{formatDateTime(challenge.updated_at)}</td>
+  <td class="td py-2 text-xs text-dim text-center tabular-nums">{challenge.files?.length ?? 0}</td>
+  <td class="td py-2 text-2xs text-dim whitespace-nowrap">{formatDateTime(challenge.updated_at)}</td>
 </tr>

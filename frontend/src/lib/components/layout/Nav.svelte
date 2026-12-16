@@ -35,14 +35,14 @@
     class={[
       "flex items-center shrink-0 px-4 py-1 rounded-full text-label tracking-caps",
       "transition-colors",
-      page.url.pathname.startsWith(link.href) ? "text-text bg-accent/20" : "text-dim hover:text-soft",
+      page.url.pathname.startsWith(link.href) ? "text-strong bg-accent/15" : "text-dim hover:text-soft",
     ]}
   >
     {link.name}
   </a>
 {/snippet}
 
-<nav class="fixed top-0 left-0 w-full h-nav bg-background z-50">
+<nav class="fixed top-0 left-0 w-full h-nav bg-chrome z-50">
   <div class="h-full flex items-stretch">
     <a href="/" class="flex items-center pl-5 pr-6 shrink-0">
       <ThemeLogo {theme} />
@@ -67,7 +67,7 @@
             class={[
               "flex items-center gap-2 h-full pl-1 pr-4 rounded-l-md transition-colors",
               page.url.pathname.startsWith("/account")
-                ? "text-text bg-accent/20"
+                ? "text-strong bg-accent/15"
                 : "text-muted-text hover:text-text hover:bg-text/4",
             ]}
           >

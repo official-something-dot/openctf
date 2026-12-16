@@ -221,7 +221,7 @@ test.describe("admin", () => {
   });
 
   test("admin - config appearance", async ({ page }) => {
-    await ready(page, "/admin/config");
+    await ready(page, "/admin/settings");
     await page.getByText("Appearance", { exact: true }).click();
     await page.waitForTimeout(500);
     await shot(page, "admin - config appearance");

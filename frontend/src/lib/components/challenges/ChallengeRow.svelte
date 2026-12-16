@@ -32,15 +32,14 @@
   onclick={onselect}
   class={[
     "cursor-pointer [&>td]:bg-elevated [&>td]:transition-colors",
-    "hover:[&>td]:bg-text/4",
-    solved && "opacity-50",
+    "hover:[&>td]:bg-[color-mix(in_oklab,var(--elevated-color),var(--text-color)_6%)]",
   ]}
 >
-  <td class={["td text-label text-center w-9 tabular-nums", solved ? "text-[var(--diff-easy)]" : "text-faint"]}>
+  <td class={["td py-2 text-label text-center w-9 tabular-nums", solved ? "text-[var(--diff-easy)]" : "text-faint"]}>
     {number}
   </td>
-  <td class="td text-body text-muted-text font-medium">{challenge.title}</td>
-  <td class="td text-center">
+  <td class={["td py-2 text-body font-medium", solved ? "text-dim" : "text-muted-text"]}>{challenge.title}</td>
+  <td class="td py-2 text-center">
     <button
       onclick={(e) => filterFromCell(e, { cat: challenge.category })}
       title="Show all {formatLabel(challenge.category)} challenges"
@@ -49,7 +48,7 @@
       <CategoryBadge category={challenge.category} icon />
     </button>
   </td>
-  <td class="td text-center">
+  <td class="td py-2 text-center">
     <button
       onclick={showSolves}
       title="See who solved {challenge.title}"
@@ -58,10 +57,10 @@
       {challenge.solves}
     </button>
   </td>
-  <td class="td text-body font-bold text-pts text-center tabular-nums">
+  <td class="td py-2 text-body font-medium text-pts text-center tabular-nums">
     {challenge.points}
   </td>
-  <td class="td text-center">
+  <td class="td py-2 text-center">
     <DifficultyBadge
       difficulty={challenge.difficulty}
       title="Show all {formatLabel(challenge.difficulty)} challenges"

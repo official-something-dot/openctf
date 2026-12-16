@@ -78,7 +78,7 @@
         <Trophy size="0.6875rem" class="text-pts" />
         Rank #{team.rank}
       </a>
-      <span class="pill font-bold text-pts bg-pts/10 tabular-nums">
+      <span class="pill font-medium text-pts bg-text/6 tabular-nums">
         {team.score} pts
       </span>
       <span class="pill text-soft">

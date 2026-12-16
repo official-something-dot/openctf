@@ -44,12 +44,12 @@
     aria-expanded={open}
     class="relative flex items-center justify-center w-9 h-9 rounded-md bg-background
       transition-colors
-      {open || activeCount ? 'ring-1 ring-accent/60 text-accent' : 'text-dim hover:text-soft'}"
+      {open || activeCount ? 'bg-accent/15 text-strong' : 'text-dim hover:text-soft'}"
   >
     <SlidersHorizontal size="0.875rem" />
     {#if activeCount}
       <span
-        class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-accent text-white text-4xs font-bold
+        class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-accent text-on-accent text-4xs font-bold
           flex items-center justify-center tabular-nums"
       >
         {activeCount}

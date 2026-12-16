@@ -47,7 +47,7 @@
       <ThemeLogo theme={settings?.theme ?? "betauia"} class="h-10" />
       <div class="flex items-center gap-2">
         <h1 class="text-4xl font-bold text-text">{settings?.ctf_name ?? "OpenCTF"}</h1>
-        {@render editLink("/admin/config", "Edit name and dates")}
+        {@render editLink("/admin/settings", "Edit name and dates")}
       </div>
       <div class="flex flex-wrap gap-2">
         {#if user}
@@ -85,7 +85,7 @@
           <span class="w-5 text-label font-bold text-dim tabular-nums">{team.rank}</span>
           <Avatar name={team.name} size="sm" />
           <span class="flex-1 min-w-0 truncate text-body text-muted-text">{team.name}</span>
-          <span class="text-body font-bold text-pts tabular-nums">{team.score}</span>
+          <span class="text-body font-medium text-pts tabular-nums">{team.score}</span>
         </div>
       {:else}
         <div class="px-5 py-6 border-t border-text/5 text-center text-xs text-dim">No teams yet</div>
@@ -102,7 +102,7 @@
           {#if myTeam}
             <div class="flex items-baseline gap-4 mb-4">
               <span class="text-xl font-bold text-text tabular-nums">#{myTeam.rank}</span>
-              <span class="text-body font-bold text-pts tabular-nums">{myTeam.score} pts</span>
+              <span class="text-body font-medium text-pts tabular-nums">{myTeam.score} pts</span>
               <span class="ml-auto text-label text-dim tabular-nums">{solvedCount} / {challengeCount} solved</span>
             </div>
             <ProgressBar percent={solvedPercent} class="h-1.5" />
@@ -117,7 +117,7 @@
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-1">
               <div class="card-title">Rules</div>
-              {@render editLink("/admin/config", "Edit rules")}
+              {@render editLink("/admin/settings", "Edit rules")}
             </div>
             <ChevronLink href="/rules" label="Read the rules" />
           </div>

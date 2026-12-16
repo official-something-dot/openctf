@@ -39,11 +39,16 @@ function send(method: Method, path: string, body?: unknown, signal?: AbortSignal
   return fetch(`/api${path}`, { method, signal, ...json });
 }
 
+export const session = { expired: false };
+
 let pendingRefresh: Promise<boolean> | null = null;
 
 function refreshSession() {
   pendingRefresh ??= send("POST", "/auth/refresh")
-    .then((response) => response.ok)
+    .then(async (response) => {
+      session.expired = !response.ok && (await response.json().catch(() => null))?.detail === "Session expired";
+      return response.ok;
+    })
     .finally(() => (pendingRefresh = null));
   return pendingRefresh;
 }

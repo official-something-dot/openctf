@@ -10,6 +10,7 @@ export function loginFor(pathname: string, reason?: string): string {
 }
 
 export const SIGN_IN_REASONS: Record<string, string> = {
-  "401": "Your session has expired. Please sign in again.",
+  "401":
+    'The server rejected your login token (it expired, was revoked or was used twice). Please sign in again. If this keeps happening, tell an admin: POST /api/auth/refresh returned 401 "Session expired".',
   "403": "That account is not allowed to view this page.",
 };

@@ -8,6 +8,6 @@
   let { theme, color, class: className = "h-5" }: { theme: ThemeId; color?: string; class?: string } = $props();
 </script>
 
-<span style:color class={["block [&>svg]:h-full [&>svg]:w-auto", className, !color && "text-accent"]}>
+<span style:color class={["block [&>svg]:h-full [&>svg]:w-auto", className, !color && "text-brand"]}>
   {@html LOGOS[theme]}
 </span>

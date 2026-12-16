@@ -176,7 +176,7 @@ test.describe("rules and unknown pages", () => {
   test("a player cannot open the admin area", async ({ page }) => {
     const user = await currentUser(page);
     test.skip(user.role === "admin", "the test user is an admin");
-    for (const path of ["/admin/config", "/admin/teams", "/admin/challenges", "/admin/status"]) {
+    for (const path of ["/admin/settings", "/admin/teams", "/admin/challenges", "/admin/instances"]) {
       await openPage(page, path);
       await expect(page.getByText(/404/).first()).toBeVisible();
     }

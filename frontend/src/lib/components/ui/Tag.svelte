@@ -8,10 +8,10 @@
 <span
   class={[
     "inline-flex items-center align-middle gap-1 shrink-0 py-px px-2 text-2xs tracking-caps",
-    tone === "accent" && "text-accent bg-accent/10",
+    tone === "accent" && "text-strong bg-text/10",
     tone === "correct" && "text-correct bg-correct/10",
     tone === "wrong" && "text-wrong bg-wrong/10",
-    tone === "pts" && "text-pts bg-pts/10",
+    tone === "pts" && "text-pts bg-text/6",
     tone === "muted" && "text-dim bg-text/6",
   ]}
 >

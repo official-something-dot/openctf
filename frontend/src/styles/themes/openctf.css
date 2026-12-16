@@ -1,10 +1,29 @@
 [data-theme="openctf"] {
-  --background-color: oklch(0.15 0.0021 286.14); /** Main page background **/
-  --raised-color: oklch(0.1865 0.0044 264.46); /** Raised elements background **/
-  --elevated-color: oklch(0.2223 0.006 271.14); /** Further raised elements **/
-  --text-color: oklch(0.9088 0.0246 94.08); /** General text color **/
-  --muted-text: oklch(0.7652 0.0127 259.82); /** Secondary text **/
-  --accent-color: oklch(0.6626 0.1876 285.27); /** Links, active states, icons, etc **/
-  --accent-dark: oklch(0.6084 0.1939 284.47); /** Darker shade of accent color **/
-  --border-subtle: oklch(0.667 0.0156 254.65 / 0.14); /** Subtle border color **/
+  --background-color: oklch(0.172 0.022 268); /** Main page background **/
+  --raised-color: oklch(0.222 0.027 269); /** Raised elements background **/
+  --elevated-color: oklch(0.265 0.031 270); /** Further raised elements **/
+  --text-color: oklch(0.87 0.03 270); /** General text color **/
+  --muted-text: oklch(0.72 0.025 270); /** Secondary text **/
+  --brand-color: oklch(0.7897 0.1119 73.16); /** Logo color **/
+  --accent-color: oklch(0.7305 0.1176 262); /** Links, active states, icons, etc **/
+  --accent-dark: oklch(0.68 0.13 262); /** Darker shade of accent color **/
+  --border-subtle: oklch(0.8 0.04 272 / 0.15); /** Subtle border color **/
+
+  --cat-web: oklch(0.69 0.13 262); /** Web category **/
+  --cat-pwn: oklch(0.67 0.16 25); /** Pwn category **/
+  --cat-crypto: oklch(0.66 0.13 295); /** Crypto category **/
+  --cat-rev: oklch(0.69 0.14 50); /** Rev category **/
+  --cat-hardware: oklch(0.66 0.06 55); /** Hardware category **/
+  --cat-misc: oklch(0.69 0.13 135); /** Misc category **/
+  --cat-afk: oklch(0.72 0.12 105); /** AFK category **/
+  --cat-beginner: oklch(0.69 0.11 225); /** Beginner category **/
+  --cat-coding: oklch(0.69 0.11 160); /** Coding category **/
+  --cat-forensics: oklch(0.68 0.11 185); /** Forensics category **/
+  --cat-osint: oklch(0.68 0.15 350); /** OSINT category **/
+  --cat-stego: oklch(0.66 0.12 320); /** Stego category **/
+
+  --diff-easy: oklch(0.69 0.13 135); /** Easy difficulty **/
+  --diff-medium: oklch(0.69 0.12 80); /** Medium difficulty **/
+  --diff-hard: oklch(0.69 0.14 50); /** Hard difficulty **/
+  --diff-insane: oklch(0.67 0.16 25); /** Insane difficulty **/
 }

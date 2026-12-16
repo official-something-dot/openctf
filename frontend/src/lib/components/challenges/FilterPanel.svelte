@@ -5,7 +5,7 @@
   import { DIFFICULTIES } from "#library/challenges/filters.js";
   import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
-  import { morph } from "#library/ui/morph.js";
+  import { dropdown } from "#library/ui/motion.js";
   import { formatLabel } from "#library/utils.js";
   import { Check } from "lucide-svelte";
 
@@ -59,7 +59,7 @@
   >
     <span
       class="flex items-center justify-center w-3.5 h-3.5 shrink-0 rounded-sm border transition-colors
-         {checked ? 'bg-accent border-accent text-white' : 'bg-background border-text/15'}"
+         {checked ? 'bg-accent border-accent text-on-accent' : 'bg-background border-text/15'}"
     >
       {#if checked}<span class="inline-flex" in:scale={{ start: 0.5, duration: 150 }}>
           <Check size="0.625rem" strokeWidth={3} />
@@ -78,13 +78,13 @@
     value={filter[bound] ?? ""}
     oninput={(e) => patchFilter({ [bound]: parsePoints(e.currentTarget.value) })}
     class="w-full min-w-0 h-8 px-2 rounded-md bg-background text-xs text-muted-text
-      outline-none focus:ring-1 focus:ring-accent/60 [appearance:textfield]
+      outline-none focus:ring-2 focus:ring-accent [appearance:textfield]
       [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
   />
 {/snippet}
 
 <div
-  transition:morph|global={{ duration: 200 }}
+  transition:dropdown|global
   role="dialog"
   aria-label="Filter options"
   class="absolute left-0 top-full mt-2 z-40 w-[19rem] rounded-lg bg-elevated
@@ -109,7 +109,7 @@
             onclick={() => toggleDiff(difficulty)}
             aria-pressed={on}
             class="py-1 px-2 text-2xs tracking-caps diff-{difficulty} transition-opacity
-               {on ? 'opacity-100 outline-1 outline-current' : 'opacity-45 hover:opacity-80'}"
+               {on ? 'opacity-100 outline-1 outline-current' : 'opacity-90 hover:opacity-100'}"
           >
             {formatLabel(difficulty)}
           </button>
@@ -143,7 +143,7 @@
     <button
       onclick={() => onchange(keepCategory ? { cat: filter.cat } : {})}
       disabled={!activeCount}
-      class="text-label text-accent disabled:text-faint
+      class="text-label text-strong disabled:text-faint
         disabled:cursor-default"
     >
       Clear filters

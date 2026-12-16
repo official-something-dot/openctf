@@ -98,7 +98,7 @@
             <button
               onclick={() => (descExpanded = !descExpanded)}
               class="inline-flex items-center gap-1 pt-1 px-0 pb-0 text-label
-                tracking-[0.04em] text-accent hover:underline"
+                tracking-[0.04em] text-strong hover:underline"
             >
               <ChevronDown size="1rem" class="transition-transform {descExpanded ? 'rotate-180' : ''}" />
               {descExpanded ? "Show less" : "Show more"}

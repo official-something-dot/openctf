@@ -3,6 +3,7 @@
     id: string;
     name: string;
     color: string;
+    dashed?: boolean;
     points: [number, number][];
   };
 </script>
@@ -18,12 +19,14 @@
     start,
     end,
     fill = false,
+    mine = null,
     children,
   }: {
     series: Series[];
     start: number | null;
     end: number;
     fill?: boolean;
+    mine?: string | null;
     children?: Snippet;
   } = $props();
 
@@ -34,6 +37,19 @@
   let containerHeight = $state(0);
   let hovered = $state<string | null>(null);
   let mouseX = $state<number | null>(null);
+
+  const score = (s: Series) => s.points.at(-1)?.[1] ?? 0;
+  let featured = $derived(
+    new Set([
+      ...series
+        .filter((s) => score(s) > 0)
+        .sort((a, b) => score(b) - score(a))
+        .slice(0, 3)
+        .map((s) => s.id),
+      ...(mine ? [mine] : []),
+    ]),
+  );
+  let ordered = $derived([...series].sort((a, b) => Number(featured.has(a.id)) - Number(featured.has(b.id))));
 
   let points = $derived(series.flatMap((s) => s.points));
   let xMin = $derived(Math.min(start ?? end, ...points.map((p) => p[0])));
@@ -116,6 +132,11 @@
     return hovered !== null && hovered !== id;
   }
 
+  function emphasis(id: string) {
+    if (hovered !== null) return hovered === id ? 1 : 0.15;
+    return featured.has(id) ? 1 : 0.4;
+  }
+
   function trackMouse(e: MouseEvent & { currentTarget: SVGSVGElement }) {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * width;
@@ -129,7 +150,7 @@
   <div class="flex items-start gap-4">
     {@render children?.()}
     <div class="flex-1 min-w-0">
-      <ChartLegend {series} bind:hovered />
+      <ChartLegend {series} {featured} bind:hovered />
     </div>
   </div>
 
@@ -149,7 +170,7 @@
       onmouseleave={() => (mouseX = null)}
     >
       {#each yTicks as tick}
-        <line x1={pad.left} y1={scaleY(tick)} x2={width - pad.right} y2={scaleY(tick)} class="stroke-text/5" />
+        <line x1={pad.left} y1={scaleY(tick)} x2={width - pad.right} y2={scaleY(tick)} class="stroke-text/8" />
         <text x={pad.left - 0.625 * rem} y={scaleY(tick) + 0.25 * rem} text-anchor="end" class="fill-dim text-2xs">
           {tick}
         </text>
@@ -166,9 +187,9 @@
         </text>
       {/each}
 
-      {#each series as team (team.id)}
+      {#each ordered as team (team.id)}
         {@const line = stepPath(team.points)}
-        <g style:color={team.color} opacity={dim(team.id) ? 0.15 : 1} class="transition-opacity">
+        <g style:color={team.color} opacity={emphasis(team.id)} class="transition-opacity">
           <linearGradient id="grad-{team.id}" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="currentColor" stop-opacity="0.15" />
             <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
@@ -179,7 +200,14 @@
             opacity={hovered === team.id ? 1 : 0}
             class="transition-opacity"
           />
-          <path d={line} fill="none" stroke="currentColor" stroke-width={0.125 * rem} stroke-linejoin="round" />
+          <path
+            d={line}
+            fill="none"
+            stroke="currentColor"
+            stroke-width={(featured.has(team.id) || hovered === team.id ? 0.125 : 0.078) * rem}
+            stroke-linejoin="round"
+            stroke-dasharray={team.dashed ? `${0.5 * rem} ${0.3 * rem}` : undefined}
+          />
         </g>
       {/each}
 

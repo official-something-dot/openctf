@@ -29,7 +29,7 @@
           >
             {player.username}
           </a>
-          <span class="text-body font-bold text-pts tabular-nums">{player.score}</span>
+          <span class="text-body font-medium text-pts tabular-nums">{player.score}</span>
           <div
             class={[
               "w-full flex items-start justify-center pt-2 rounded-t-md bg-text/6",

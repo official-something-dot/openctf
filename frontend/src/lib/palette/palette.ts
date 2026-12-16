@@ -45,10 +45,10 @@ const PAGES: PaletteItem[] = [
 ];
 
 const ADMIN_PAGES: PaletteItem[] = [
-  { label: "Config", href: "/admin/config" },
+  { label: "Settings", href: "/admin/settings" },
   { label: "Teams admin", href: "/admin/teams" },
   { label: "Challenges admin", href: "/admin/challenges" },
-  { label: "Status", href: "/admin/status" },
+  { label: "Instances", href: "/admin/instances" },
 ];
 
 const UNMATCHED: Match = { score: Infinity, hits: new Set() };

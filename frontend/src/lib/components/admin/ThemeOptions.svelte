@@ -18,11 +18,11 @@
       aria-pressed={selected}
       class={[
         "relative text-left rounded-md p-4 transition-colors",
-        selected ? "ring-2 ring-accent bg-accent/10" : "bg-background/40 hover:bg-text/10",
+        selected ? "bg-accent/15" : "bg-background/40 hover:bg-text/10",
       ]}
     >
       <span class="h-6 flex items-center mb-4">
-        <ThemeLogo theme={theme.id} color={theme.swatches[3]} class="h-full" />
+        <ThemeLogo theme={theme.id} color={theme.brand} class="h-full" />
       </span>
       <span class="flex items-center gap-2">
         {#each theme.swatches as color (color)}
@@ -31,7 +31,7 @@
       </span>
       {#if selected}
         <span
-          class="absolute top-4 right-4 flex items-center justify-center w-5 h-5 rounded-full bg-accent text-white"
+          class="absolute top-4 right-4 flex items-center justify-center w-5 h-5 rounded-full bg-accent text-on-accent"
           in:scale={{ start: 0.5, duration: 150 }}
         >
           <Check size="0.75rem" />

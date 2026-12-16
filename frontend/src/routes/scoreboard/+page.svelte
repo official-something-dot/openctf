@@ -54,7 +54,7 @@
         <div class="flex-1 flex items-center justify-center text-body text-dim">No teams yet</div>
       {:else}
         {#if data.series.length > 0}
-          <ScoreChart series={data.series} start={data.start} end={data.end}>
+          <ScoreChart series={data.series} start={data.start} end={data.end} mine={data.myTeam?.id ?? null}>
             {@render controls()}
           </ScoreChart>
         {:else}

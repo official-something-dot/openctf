@@ -4,14 +4,13 @@ import type { PageLoad } from "./$types";
 
 const LEADER_COLOR = "--accent-color";
 const SERIES_COLORS = [
-  "--cat-misc",
   "--cat-rev",
   "--cat-crypto",
-  "--cat-beginner",
+  "--cat-misc",
   "--cat-osint",
-  "--cat-hardware",
+  "--cat-beginner",
+  "--cat-pwn",
   "--cat-forensics",
-  "--cat-stego",
 ];
 
 export const load: PageLoad = async (event) => {
@@ -29,6 +28,7 @@ export const load: PageLoad = async (event) => {
     id: team.team_id,
     name: team.team_name,
     color: `var(${index === 0 ? LEADER_COLOR : SERIES_COLORS[(index - 1) % SERIES_COLORS.length]})`,
+    dashed: index > SERIES_COLORS.length,
     points: team.points.map((p) => [Date.parse(p.at), p.score] as [number, number]),
   }));
 

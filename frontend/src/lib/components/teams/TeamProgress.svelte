@@ -51,7 +51,7 @@
           </span>
           <ChevronRight size="0.6875rem" class="hidden group-hover:block" />
         </div>
-        <div class="h-0.75 rounded-full bg-background overflow-hidden">
+        <div class="h-0.75 rounded-full bg-text/10 overflow-hidden">
           <div class="h-full rounded-full bg-current" style="width: {(solved / total) * 100}%"></div>
         </div>
       </a>

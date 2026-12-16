@@ -6,17 +6,17 @@ test.use({ storageState: "tests/.admin-auth.json" });
 test.skip(!process.env.OCTF_ADMIN_PASS, "set OCTF_ADMIN_PASS to the admin password to run the admin tests");
 
 const SECTIONS = [
-  { path: "/admin/config", name: "Config" },
+  { path: "/admin/settings", name: "Settings" },
   { path: "/admin/teams", name: "Teams" },
   { path: "/admin/challenges", name: "Challenges" },
-  { path: "/admin/status", name: "Status" },
+  { path: "/admin/instances", name: "Instances" },
 ];
 
 test.beforeEach(async ({ page }) => blockLiveStream(page));
 
 test("/admin goes to the config section", async ({ page }) => {
   await openPage(page, "/admin");
-  await expect(page).toHaveURL(/\/admin\/config$/);
+  await expect(page).toHaveURL(/\/admin\/settings$/);
 });
 
 for (const section of SECTIONS) {
@@ -30,7 +30,7 @@ for (const section of SECTIONS) {
 }
 
 test("the admin sections link to each other", async ({ page }) => {
-  await openPage(page, "/admin/config");
+  await openPage(page, "/admin/settings");
   for (const section of SECTIONS.slice(1)) {
     await page.locator(`a[href='${section.path}']`).first().click();
     await expect(page).toHaveURL(new RegExp(`${section.path}$`));
@@ -39,8 +39,8 @@ test("the admin sections link to each other", async ({ page }) => {
 
 test("moving between admin pages keeps the tabs in the skeleton", async ({ page }) => {
   await openPage(page, "/admin/teams");
-  await page.locator("a[href='/admin/config']").first().click();
-  await expect(page).toHaveURL(/\/admin\/config$/);
+  await page.locator("a[href='/admin/settings']").first().click();
+  await expect(page).toHaveURL(/\/admin\/settings$/);
   await slowApi(page);
   await page.locator("a[href='/admin/teams']").first().click();
   await expect(skeleton(page)).toBeVisible();

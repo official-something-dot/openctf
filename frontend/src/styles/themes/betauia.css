@@ -5,7 +5,26 @@
   --elevated-color: oklch(0.2506 0.021 260.57); /** Further raised elements **/
   --text-color: oklch(0.994 0 89.88); /** General text color **/
   --muted-text: oklch(0.7927 0.0192 258.36); /** Text color with transparency **/
+  --brand-color: var(--accent-color); /** Logo color, follows the accent **/
   --accent-color: oklch(0.6257 0.2051 254.88); /** Links, active states, buttons, etc **/
   --accent-dark: oklch(0.5308 0.1724 254.6); /** Darker shade of accent color **/
   --border-subtle: oklch(0.7349 0.0245 258.37 / 0.1); /** Subtle border color **/
+
+  --cat-web: oklch(0.5786 0.2468 288.24); /** Web category **/
+  --cat-pwn: oklch(0.6539 0.1926 25.14); /** Pwn category **/
+  --cat-crypto: oklch(0.6786 0.2773 321.37); /** Crypto category **/
+  --cat-rev: oklch(0.7972 0.1638 69.62); /** Rev category **/
+  --cat-hardware: oklch(0.6471 0.0334 40.8); /** Hardware category **/
+  --cat-misc: oklch(0.7185 0.1417 144.89); /** Misc category **/
+  --cat-afk: oklch(0.7928 0.0184 229.07); /** AFK category **/
+  --cat-beginner: oklch(0.7588 0.1243 208.28); /** Beginner category **/
+  --cat-coding: oklch(0.7887 0.1425 129.77); /** Coding category **/
+  --cat-forensics: oklch(0.6563 0.1071 185.34); /** Forensics category **/
+  --cat-osint: oklch(0.7657 0.1276 358.96); /** OSINT category **/
+  --cat-stego: oklch(0.7437 0.1161 321.55); /** Stego category **/
+
+  --diff-easy: oklch(0.7185 0.1417 144.89); /** Easy difficulty **/
+  --diff-medium: oklch(0.7972 0.1638 69.62); /** Medium difficulty **/
+  --diff-hard: oklch(0.7124 0.1848 37.77); /** Hard difficulty **/
+  --diff-insane: oklch(0.6539 0.1926 25.14); /** Insane difficulty **/
 }

@@ -2,7 +2,7 @@
   import TimeCard from "#components/ui/TimeCard.svelte";
   import ProgressBar from "#components/ui/ProgressBar.svelte";
   import type { MyTeam, PublicSettings, User as UserType } from "#library/types.js";
-  import { ArrowDown, ChevronRight, ArrowUp, Target, User, Users } from "lucide-svelte";
+  import { ChevronDown, ChevronRight, ChevronUp, Target, User, Users } from "lucide-svelte";
 
   type Props = {
     user: UserType;
@@ -21,18 +21,18 @@
   {#if gap !== null}
     <span
       class={[
-        "pill shrink-0 font-medium tabular-nums",
+        "pill shrink-0 gap-1 px-2 py-0 font-medium tabular-nums",
         gap > 0 && "text-correct bg-correct/10",
         gap < 0 && "text-wrong bg-wrong/10",
         gap === 0 && "text-dim",
       ]}
     >
       {#if gap > 0}
-        <ArrowUp size="0.6875rem" class="shrink-0" />
-        {gap} points ahead
+        <ChevronUp size="0.6875rem" class="shrink-0" />
+        {gap} ahead
       {:else if gap < 0}
-        <ArrowDown size="0.6875rem" class="shrink-0" />
-        {-gap} points behind
+        <ChevronDown size="0.6875rem" class="shrink-0" />
+        {-gap} behind
       {:else}
         Tied
       {/if}
@@ -72,7 +72,7 @@
       Rank #{user.rank}
     </div>
     <div class="mt-1 text-label text-muted-text/60 tabular-nums truncate">
-      of all players · <span class="text-pts">{user.score} pts</span>
+      of all players · <span class="font-medium text-pts tabular-nums">{user.score} pts</span>
     </div>
   </div>
 
@@ -97,7 +97,7 @@
         Rank #{myTeam.rank}
       </div>
       <div class="mt-1 text-label text-muted-text/60 tabular-nums truncate">
-        {myTeam.name} · <span class="text-pts">{myTeam.score} pts</span>
+        {myTeam.name} · <span class="font-medium text-pts tabular-nums">{myTeam.score} pts</span>
       </div>
     </a>
   {:else}
@@ -111,7 +111,7 @@
         Team
       </div>
       <div class="mt-1 text-sm font-medium text-soft group-hover:text-text">No team yet</div>
-      <div class="mt-1 inline-flex items-center gap-1 text-label text-accent">
+      <div class="mt-1 inline-flex items-center gap-1 text-label text-strong">
         Create or join a team
         <ChevronRight size="0.6875rem" />
       </div>

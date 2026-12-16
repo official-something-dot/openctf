@@ -25,21 +25,27 @@
       <a
         animate:flip={flipParams()}
         href="/teams?member={player.id}"
-        class={["list-row transition-colors", "hover:bg-text/4", me && "bg-accent/5"]}
+        class={[
+          "list-row transition-colors",
+          "hover:bg-text/4",
+          me && "bg-text/10 shadow-[inset_2px_0_0_var(--accent-color)]",
+        ]}
       >
         <span class={["w-7 text-center text-xs font-bold tabular-nums", listRankClass(player.rank)]}>
           {player.rank}
         </span>
         <Avatar name={player.username} size="lg" />
         <div class="flex-1 min-w-0 flex items-center gap-2">
-          <span class={["text-body font-medium truncate", me ? "text-accent" : "text-muted-text"]}>
+          <span class={["text-body font-medium truncate", me ? "text-strong" : "text-muted-text"]}>
             {player.username}
           </span>
           {#if me}
             <Tag label="you" />
           {/if}
         </div>
-        <span class="w-16 text-right text-body font-bold text-pts tabular-nums"><Counter value={player.score} /></span>
+        <span class="w-16 text-right text-body font-medium text-pts tabular-nums">
+          <Counter value={player.score} />
+        </span>
       </a>
     {:else}
       <div class="px-5 py-8 border-t border-text/5 text-center text-xs text-dim">No players yet</div>

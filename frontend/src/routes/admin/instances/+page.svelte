@@ -19,33 +19,33 @@
   });
 </script>
 
-<svelte:head><title>Admin | Status</title></svelte:head>
+<svelte:head><title>Admin | Instances</title></svelte:head>
 
 <AdminPage>
   <section class="card overflow-hidden">
     <div class="flex flex-wrap items-center justify-between gap-4 px-5 pt-4 pb-4">
       <div>
-        <div class="card-title">Challenge containers</div>
+        <div class="card-title">Instances</div>
         <div class="text-label text-dim mt-1">
           {data.instances.value.length} running
         </div>
       </div>
       {#if data.instances.value.length > 0}
-        <SearchInput bind:value={filter} placeholder="Filter containers..." class="w-64" />
+        <SearchInput bind:value={filter} placeholder="Filter instances..." class="w-64" />
       {/if}
     </div>
 
     {#if data.instances.error}
       <div class="flex flex-col items-center gap-2 py-14 px-6 border-t border-text/5 text-center">
         <Box size="1.5rem" class="text-faint" />
-        <div class="text-body text-soft">Container instances aren't available yet</div>
+        <div class="text-body text-soft">Instances aren't available yet</div>
         <div class="text-label text-dim max-w-md">
           The backend has no instance API right now, so there's nothing to list.
         </div>
       </div>
     {:else if shown.length === 0}
       <div class="py-14 text-center text-xs text-dim border-t border-text/5">
-        {data.instances.value.length === 0 ? "No containers are running." : `Nothing matches "${filter}".`}
+        {data.instances.value.length === 0 ? "No instances are running." : `Nothing matches "${filter}".`}
       </div>
     {:else}
       <div class="overflow-x-auto">
@@ -61,7 +61,7 @@
             {#each shown as instance (instance.id)}
               <tr class="border-t border-text/5 transition-colors hover:bg-text/4">
                 <td class="td font-mono text-xs">
-                  <a href="/admin/status/{instance.id}" class="text-accent hover:underline">
+                  <a href="/admin/instances/{instance.id}" class="text-strong hover:underline">
                     {instance.id.slice(0, 12)}
                   </a>
                 </td>

@@ -42,7 +42,7 @@
                 <Trophy size="0.6875rem" class="text-pts" />
                 Rank #{selected.rank}
               </span>
-              <span class="pill font-bold text-pts bg-pts/10 tabular-nums">
+              <span class="pill font-medium text-pts bg-text/6 tabular-nums">
                 {selected.score} pts
               </span>
               <span class="pill text-soft">
@@ -105,7 +105,7 @@
                     <span class="flex-1 min-w-0 text-body text-muted-text truncate group-hover:text-text">
                       {challenge.title}
                     </span>
-                    <span class="text-xs font-bold text-pts tabular-nums">
+                    <span class="text-xs font-medium text-pts tabular-nums">
                       {challenge.points}
                     </span>
                     <ChevronRight

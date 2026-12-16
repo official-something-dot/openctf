@@ -28,7 +28,7 @@
             <span class="truncate text-dim">· {solve.team}</span>
           {/if}
         </div>
-        <span class="shrink-0 text-body font-bold text-pts tabular-nums">+{solve.points}</span>
+        <span class="shrink-0 text-body font-medium text-pts tabular-nums">+{solve.points}</span>
       </div>
     {:else}
       <div class="w-full flex-1 flex items-center justify-center text-body text-dim">Waiting for the first solve</div>

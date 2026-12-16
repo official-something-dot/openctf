@@ -1,10 +1,20 @@
-:root {
-  --pts-color: oklch(0.8859 0.1539 91.23); /** Points value color **/
+:root,
+[data-theme] {
+  --pts-color: var(--text-color); /** Points value color **/
 
-  --color-correct: oklch(0.7185 0.1417 144.89); /** Correct flag feedback **/
-  --color-correct-dark: oklch(0.5752 0.1446 144.18); /** Darker shade of correct color **/
-  --color-wrong: oklch(0.6539 0.1926 25.14); /** Wrong flag feedback **/
-  --color-wrong-dark: oklch(0.5386 0.1937 26.72); /** Darker shade of wrong color **/
-  --color-warning: oklch(0.7972 0.1638 69.62); /** Countdown in its last hour **/
-  --color-upcoming: oklch(0.7588 0.1243 208.28); /** Countdown before the CTF starts **/
+  --color-correct: oklch(0.69 0.13 135); /** Correct flag feedback **/
+  --color-correct-dark: oklch(0.52 0.125 135); /** Darker shade of correct color **/
+  --color-wrong: oklch(0.67 0.16 25); /** Wrong flag feedback **/
+  --color-wrong-dark: oklch(0.56 0.15 25); /** Darker shade of wrong color **/
+  --color-warning: oklch(0.69 0.12 80); /** Countdown in its last hour **/
+  --color-upcoming: oklch(0.69 0.12 215); /** Countdown before the CTF starts **/
+
+  --on-accent-color: oklch(
+    from var(--accent-color) clamp(0.2, calc((0.68 - l) * 100), 1) 0 0
+  ); /** Text on accent fills, white or dark by the accent's lightness **/
+
+  --faint-strength: 60%; /** Disabled text **/
+  --dim-strength: 70%; /** Labels, captions and placeholders **/
+  --soft-strength: 78%; /** Secondary text **/
+  --strong-strength: 90%; /** Headings and emphasis **/
 }

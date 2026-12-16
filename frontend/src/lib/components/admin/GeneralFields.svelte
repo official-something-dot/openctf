@@ -12,7 +12,7 @@
   {@render label("CTF name", "settings-name")}
   <input id="settings-name" type="text" maxlength="64" bind:value={draft.ctf_name} class="field" />
 </div>
-<div class="grid grid-cols-2 gap-4">
+<div class="grid grid-cols-1 gap-4">
   <div>
     {@render label("Starts", "settings-start")}
     <input id="settings-start" type="datetime-local" bind:value={draft.ctf_start} class="field [color-scheme:dark]" />
@@ -39,7 +39,7 @@
     role="switch"
     aria-checked={draft.registration}
     onclick={() => (draft.registration = !draft.registration)}
-    class="flex items-center justify-between gap-4 h-9.5 px-4 rounded-md bg-background
+    class="flex items-center justify-between gap-2 h-9.5 px-4 rounded-md bg-background whitespace-nowrap
       text-sm text-muted-text transition-colors hover:bg-text/4"
   >
     Registration open

@@ -61,7 +61,7 @@
             {them}{comparing ? ` vs ${us}` : ""}/{total}
           </span>
         </a>
-        <div class="h-0.75 rounded-full bg-background overflow-hidden">
+        <div class="h-0.75 rounded-full bg-text/10 overflow-hidden">
           <div
             class="h-full rounded-full"
             style:width="{(them / total) * 100}%"
@@ -69,7 +69,7 @@
           ></div>
         </div>
         {#if comparing}
-          <div class="h-0.5 rounded-full bg-background overflow-hidden mt-1">
+          <div class="h-0.5 rounded-full bg-text/10 overflow-hidden mt-1">
             <div class="h-full rounded-full bg-text/40" style:width="{(us / total) * 100}%"></div>
           </div>
         {/if}
@@ -83,7 +83,7 @@
                   hover:bg-text/10"
               >
                 <span class="truncate">{solve.challenge}</span>
-                <span class="shrink-0 font-bold text-pts tabular-nums">{solve.points}</span>
+                <span class="shrink-0 font-medium text-pts tabular-nums">{solve.points}</span>
               </a>
             {/each}
           </div>

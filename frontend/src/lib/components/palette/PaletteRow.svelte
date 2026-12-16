@@ -29,14 +29,14 @@
   onpointermove={hover}
   class={[
     "flex items-center gap-4 px-4 py-2 rounded-md cursor-pointer text-body",
-    selected && "bg-accent/20",
+    selected && "bg-text/10",
     result.danger ? "text-wrong" : selected ? "text-text" : "text-muted-text",
     result.solved && "opacity-50",
   ]}
 >
   <span class="flex-1 min-w-0 truncate">
     {#each highlight(result.label, result.hits) as part, i (i)}
-      {#if part.hit}<span class="text-accent font-semibold">{part.text}</span>{:else}{part.text}{/if}
+      {#if part.hit}<span class="text-strong font-semibold">{part.text}</span>{:else}{part.text}{/if}
     {/each}
   </span>
   {#if result.count !== undefined}
@@ -55,7 +55,7 @@
     <CategoryBadge category={result.category} />
   {/if}
   {#if result.points !== undefined}
-    <span class="shrink-0 w-10 text-right text-body font-bold text-pts tabular-nums">{result.points}</span>
+    <span class="shrink-0 w-10 text-right text-body font-medium text-pts tabular-nums">{result.points}</span>
   {/if}
   {#if result.items || result.prompt}
     <button

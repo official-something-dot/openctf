@@ -20,7 +20,7 @@
 </script>
 
 <svelte:head>
-  <title>Container | {data.instance?.name ?? "unknown"}</title>
+  <title>Instance | {data.instance?.name ?? "unknown"}</title>
 </svelte:head>
 
 <AdminPage>
@@ -46,7 +46,7 @@
       {/each}
     {:else}
       <div class="py-14 px-6 text-center">
-        <div class="text-body text-soft">No such container</div>
+        <div class="text-body text-soft">No such instance</div>
         <div class="text-label text-dim mt-1">
           {data.error ? "The backend has no instance API right now." : "It may have been stopped."}
         </div>
