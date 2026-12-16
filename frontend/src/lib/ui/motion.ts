@@ -6,6 +6,21 @@ export const reducedMotion = () =>
 
 export const flipParams = () => ({ duration: reducedMotion() ? 0 : 300 });
 
+export function shake(node: HTMLElement) {
+  if (reducedMotion()) return;
+  node.animate(
+    [
+      { translate: "0" },
+      { translate: "-6px" },
+      { translate: "6px" },
+      { translate: "-4px" },
+      { translate: "4px" },
+      { translate: "0" },
+    ],
+    { duration: 300, easing: "ease-out" },
+  );
+}
+
 export function dropdown(_node: HTMLElement, { duration = 150 }: { duration?: number } = {}): TransitionConfig {
   return {
     duration: reducedMotion() ? 0 : duration,

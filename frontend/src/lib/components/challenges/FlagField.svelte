@@ -17,7 +17,7 @@
 
 <script lang="ts">
   import { confetti } from "#library/ui/confetti.js";
-  import { reducedMotion } from "#library/ui/motion.js";
+  import { reducedMotion, shake } from "#library/ui/motion.js";
   import SwapIcon from "#components/ui/SwapIcon.svelte";
   import { CornerDownLeft, Check, Flag } from "lucide-svelte";
 
@@ -62,17 +62,7 @@
       confetti(origin);
       button.animate([{ scale: 1 }, { scale: 1.3 }, { scale: 1 }], { duration: 300, easing: "ease-out" });
     } else {
-      form.animate(
-        [
-          { translate: "0" },
-          { translate: "-6px" },
-          { translate: "6px" },
-          { translate: "-4px" },
-          { translate: "4px" },
-          { translate: "0" },
-        ],
-        { duration: 300, easing: "ease-out" },
-      );
+      shake(form);
     }
   }
 </script>
@@ -92,6 +82,7 @@
       type="text"
       {placeholder}
       aria-label={label}
+      aria-invalid={result && !result.ok ? true : undefined}
       autocomplete="off"
       data-lpignore="true"
       bind:value
@@ -117,14 +108,8 @@
       <SwapIcon icon={result?.ok ? Check : CornerDownLeft} size={iconSize} />
     </button>
   </form>
-  {#if result}
-    <div
-      class={[
-        "text-label",
-        large ? "mt-2" : "absolute top-full left-0 mt-1",
-        result.ok ? "text-correct" : "text-wrong",
-      ]}
-    >
+  {#if result?.ok}
+    <div class={["text-label text-correct", large ? "mt-2" : "absolute top-full left-0 mt-1"]}>
       {result.message}
     </div>
   {/if}
