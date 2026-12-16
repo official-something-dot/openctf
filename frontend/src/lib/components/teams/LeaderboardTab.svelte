@@ -1,4 +1,7 @@
 <script lang="ts">
+  import Counter from "#components/ui/Counter.svelte";
+  import { flip } from "svelte/animate";
+  import { flipParams } from "#library/ui/motion.js";
   import Avatar from "#components/ui/Avatar.svelte";
   import Tag from "#components/ui/Tag.svelte";
   import type { Team } from "#library/types.js";
@@ -25,6 +28,7 @@
     {#each teams.slice(0, limit) as team (team.id)}
       {@const mine = team.id === myTeam?.id}
       <a
+        animate:flip={flipParams()}
         href={mine ? "/teams" : `/teams/scout?team=${team.id}`}
         class="list-row transition-colors
            hover:bg-text/4 {mine ? 'bg-accent/5' : ''}"
@@ -50,7 +54,7 @@
           {team.member_count === 1 ? "member" : "members"}
         </span>
         <span class="w-16 text-right text-body font-bold text-pts tabular-nums">
-          {team.score}
+          <Counter value={team.score} />
         </span>
       </a>
     {/each}

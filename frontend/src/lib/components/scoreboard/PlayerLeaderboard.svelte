@@ -1,4 +1,7 @@
 <script lang="ts">
+  import Counter from "#components/ui/Counter.svelte";
+  import { flip } from "svelte/animate";
+  import { flipParams } from "#library/ui/motion.js";
   import Avatar from "#components/ui/Avatar.svelte";
   import Tag from "#components/ui/Tag.svelte";
   import type { Player } from "#library/types.js";
@@ -20,6 +23,7 @@
     {#each players as player (player.id)}
       {@const me = player.id === meId}
       <a
+        animate:flip={flipParams()}
         href="/teams?member={player.id}"
         class={["list-row transition-colors", "hover:bg-text/4", me && "bg-accent/5"]}
       >
@@ -35,7 +39,7 @@
             <Tag label="you" />
           {/if}
         </div>
-        <span class="w-16 text-right text-body font-bold text-pts tabular-nums">{player.score}</span>
+        <span class="w-16 text-right text-body font-bold text-pts tabular-nums"><Counter value={player.score} /></span>
       </a>
     {:else}
       <div class="px-5 py-8 border-t border-text/5 text-center text-xs text-dim">No players yet</div>

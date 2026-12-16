@@ -1,6 +1,7 @@
 <script lang="ts">
   import { scale } from "svelte/transition";
   import { outsideClick } from "#library/ui/dismiss.js";
+  import { morph } from "#library/ui/morph.js";
   import { Check, ChevronDown } from "lucide-svelte";
 
   let {
@@ -71,6 +72,7 @@
   </button>
   {#if open}
     <ul
+      transition:morph={{ duration: 160 }}
       role="listbox"
       aria-labelledby="filter-author-label"
       class="absolute left-0 right-0 top-full z-10 mt-1 mb-0 mx-0 p-1 list-none max-h-48 overflow-y-auto

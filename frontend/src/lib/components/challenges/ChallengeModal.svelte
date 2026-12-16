@@ -6,6 +6,8 @@
   import InstanceCard from "#components/challenges/InstanceCard.svelte";
   import type { FlagResult } from "#components/challenges/FlagField.svelte";
   import { backdropClick } from "#library/ui/dismiss.js";
+  import { morph } from "#library/ui/morph.js";
+  import { fade } from "svelte/transition";
   import SolvesList from "#components/challenges/SolvesList.svelte";
   import * as api from "#library/api/api.js";
   import type { ChallengeFilter } from "#library/challenges/filters.js";
@@ -64,8 +66,13 @@
 <svelte:window onkeydown={closeOnEscape} />
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="fixed inset-0 z-100 flex items-center justify-center bg-black/65" onclick={backdropClick(onclose)}>
+<div
+  transition:fade|global={{ duration: 160 }}
+  class="fixed inset-0 z-100 flex items-center justify-center bg-black/65"
+  onclick={backdropClick(onclose)}
+>
   <div
+    transition:morph|global={{ duration: 280 }}
     role="dialog"
     aria-modal="true"
     aria-label={challenge.title}

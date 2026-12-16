@@ -1,4 +1,7 @@
 <script lang="ts">
+  import Counter from "#components/ui/Counter.svelte";
+  import { flip } from "svelte/animate";
+  import { flipParams } from "#library/ui/motion.js";
   import Avatar from "#components/ui/Avatar.svelte";
   import Tag from "#components/ui/Tag.svelte";
   import type { Team } from "#library/types.js";
@@ -20,7 +23,7 @@
   </div>
   <div class="flex-1 min-h-0 flex flex-col flex-wrap content-start overflow-hidden">
     {#each topTeams as team (team.id)}
-      <div class="h-15 w-full shrink-0 flex items-center gap-4 px-6 border-t border-text/5">
+      <div animate:flip={flipParams()} class="h-15 w-full shrink-0 flex items-center gap-4 px-6 border-t border-text/5">
         <span class={["w-8 text-center text-xl font-bold tabular-nums", podiumRankClass(team.rank)]}>
           {team.rank}
         </span>
@@ -39,7 +42,7 @@
             ></div>
           </div>
         </div>
-        <span class="w-20 text-right text-xl font-bold text-pts tabular-nums">{team.score}</span>
+        <span class="w-20 text-right text-xl font-bold text-pts tabular-nums"><Counter value={team.score} /></span>
       </div>
     {:else}
       <div class="w-full flex-1 flex items-center justify-center text-body text-dim">No teams yet</div>

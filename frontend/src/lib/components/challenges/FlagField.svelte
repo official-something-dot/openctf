@@ -17,6 +17,7 @@
 
 <script lang="ts">
   import { confetti } from "#library/ui/confetti.js";
+  import { reducedMotion } from "#library/ui/motion.js";
   import SwapIcon from "#components/ui/SwapIcon.svelte";
   import { CornerDownLeft, Check, Flag } from "lucide-svelte";
 
@@ -35,6 +36,7 @@
   let value = $state("");
   let result = $state<FlagResult | null>(null);
   let button: HTMLButtonElement;
+  let form: HTMLFormElement;
   let submitting = false;
 
   let flag = $derived(value.trim());
@@ -54,15 +56,30 @@
     submitting = true;
     result = await onsubmit(flag);
     submitting = false;
+    if (result.ok) value = "";
+    if (reducedMotion()) return;
     if (result.ok) {
-      value = "";
       confetti(origin);
+      button.animate([{ scale: 1 }, { scale: 1.3 }, { scale: 1 }], { duration: 300, easing: "ease-out" });
+    } else {
+      form.animate(
+        [
+          { translate: "0" },
+          { translate: "-6px" },
+          { translate: "6px" },
+          { translate: "-4px" },
+          { translate: "4px" },
+          { translate: "0" },
+        ],
+        { duration: 300, easing: "ease-out" },
+      );
     }
   }
 </script>
 
 <div class="relative {large ? 'w-full' : 'flex-none w-80'}">
   <form
+    bind:this={form}
     onsubmit={submit}
     data-form-type="other"
     class="flex items-center gap-2 rounded-md bg-background transition-colors

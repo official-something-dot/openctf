@@ -5,6 +5,7 @@
   import { DIFFICULTIES } from "#library/challenges/filters.js";
   import type { ChallengeFilter } from "#library/challenges/filters.js";
   import type { Challenge } from "#library/types.js";
+  import { morph } from "#library/ui/morph.js";
   import { formatLabel } from "#library/utils.js";
   import { Check } from "lucide-svelte";
 
@@ -83,6 +84,7 @@
 {/snippet}
 
 <div
+  transition:morph|global={{ duration: 200 }}
   role="dialog"
   aria-label="Filter options"
   class="absolute left-0 top-full mt-2 z-40 w-[19rem] rounded-lg bg-elevated
