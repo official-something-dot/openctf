@@ -38,7 +38,7 @@
     </form>
 
     <p class="text-xs text-dim mt-5 mx-0 mb-0 text-center">
-      {switchText} <a href={switchHref} class="text-strong underline underline-offset-2">{switchLabel}</a>
+      {switchText} <a href={switchHref} class="font-medium text-strong">{switchLabel}</a>
     </p>
   </div>
 </div>
