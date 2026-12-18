@@ -27,7 +27,7 @@ type Key struct {
 const (
 	instanceTTL  = 30 * time.Minute // lifetime of a new instance
 	extendBy     = 30 * time.Minute // added by each extend request
-	maxRemaining = 2 * time.Hour    // an extend never leaves more than this
+	maxRemaining = 1 * time.Hour    // an extend never leaves more than this
 )
 
 type Handler struct {
@@ -36,6 +36,7 @@ type Handler struct {
 	publish      func(event string, data any)
 	rt           Runtime
 	maxInstances int
+	locks        teamLocks
 }
 
 type Instance struct {

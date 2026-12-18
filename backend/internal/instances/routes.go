@@ -24,6 +24,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/challenges/{cid}/instance", h.a.Optional(h.start))
 	mux.HandleFunc("DELETE /api/challenges/{cid}/instance", h.a.Optional(h.stop))
 	mux.HandleFunc("POST /api/challenges/{cid}/instance/extend", h.a.Optional(h.extend))
+	mux.HandleFunc("POST /api/challenges/{cid}/instance/reset", h.a.Optional(h.reset))
 
 	// Admin Routes
 	mux.HandleFunc("GET /api/admin/instances", h.a.Authorise(policy.InstanceRead, h.adminGet))
@@ -122,7 +123,12 @@ func (h *Handler) start(w http.ResponseWriter, r *http.Request, u *auth.User) {
 		httpx.InternalError(w, r, err)
 		return
 	}
-	q := dbgen.New(h.pool)
+	q, unlock, err := h.lockTeam(r.Context(), team)
+	if err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	defer unlock()
 	row, err := q.CreateInstance(r.Context(), dbgen.CreateInstanceParams{
 		TeamID: team, ChallengeID: cid, TtlSeconds: int32(instanceTTL / time.Second),
 	})
@@ -130,23 +136,33 @@ func (h *Handler) start(w http.ResponseWriter, r *http.Request, u *auth.User) {
 		httpx.InternalError(w, r, err)
 		return
 	}
-	inst, err := h.rt.Start(r.Context(), team, cid, spec)
-	if errors.Is(err, ErrTooManyInstances) {
-		// Free the row CreateInstance added, so the refused start doesn't hold a slot.
-		_ = q.DeleteInstance(context.WithoutCancel(r.Context()), dbgen.DeleteInstanceParams{TeamID: team, ChallengeID: cid})
-		httpx.Error(w, http.StatusConflict, "Your team has reached its instance limit. Stop an instance to start another.")
-		return
-	}
-	if err != nil {
-		ctx := context.WithoutCancel(r.Context())
-		if _, getErr := h.rt.Get(ctx, team, cid); errors.Is(getErr, ErrNotFound) {
-			_ = q.DeleteInstance(ctx, dbgen.DeleteInstanceParams{TeamID: team, ChallengeID: cid})
-		}
-		httpx.InternalError(w, r, err)
+	inst, ok := h.launch(w, r, q, team, cid, spec)
+	if !ok {
 		return
 	}
 	inst.ExpiresAt = row.ExpiresAt
 	httpx.JSON(w, http.StatusCreated, inst)
+}
+
+// launch starts the instance container; call it holding the team lock, with the
+// instance's row in place. When the start fails it answers the error and, unless
+// a container is running anyway, removes the row so it doesn't hold a slot.
+func (h *Handler) launch(w http.ResponseWriter, r *http.Request, q *dbgen.Queries, team, cid uuid.UUID, spec Spec) (*Instance, bool) {
+	inst, err := h.rt.Start(r.Context(), team, cid, spec)
+	if err == nil {
+		return inst, true
+	}
+	ctx := context.WithoutCancel(r.Context())
+	if errors.Is(err, ErrTooManyInstances) {
+		_ = q.DeleteInstance(ctx, dbgen.DeleteInstanceParams{TeamID: team, ChallengeID: cid})
+		httpx.Error(w, http.StatusConflict, "Your team has reached its instance limit. Stop an instance to start another.")
+		return nil, false
+	}
+	if _, getErr := h.rt.Get(ctx, team, cid); errors.Is(getErr, ErrNotFound) {
+		_ = q.DeleteInstance(ctx, dbgen.DeleteInstanceParams{TeamID: team, ChallengeID: cid})
+	}
+	httpx.InternalError(w, r, err)
+	return nil, false
 }
 
 // extend adds extendBy to the instance's lifetime, but never leaves more than maxRemaining.
@@ -178,17 +194,79 @@ func (h *Handler) stop(w http.ResponseWriter, r *http.Request, u *auth.User) {
 	if !ok || !h.allowed(w, r, u, policy.InstanceStop, teamResource(team, cid)) {
 		return
 	}
-	// Container first: if removing it fails, the row stays and the reaper retries.
-	if err := h.rt.Stop(r.Context(), team, cid); err != nil && !errors.Is(err, ErrNotFound) {
-		httpx.InternalError(w, r, err)
-		return
-	}
-	err := dbgen.New(h.pool).DeleteInstance(r.Context(), dbgen.DeleteInstanceParams{TeamID: team, ChallengeID: cid})
+	h.remove(w, r, team, cid)
+}
+
+// remove takes down the instance's container and then its row. If removing the
+// container fails, the row stays and the reaper retries.
+func (h *Handler) remove(w http.ResponseWriter, r *http.Request, team, cid uuid.UUID) {
+	q, unlock, err := h.lockTeam(r.Context(), team)
 	if err != nil {
 		httpx.InternalError(w, r, err)
 		return
 	}
+	defer unlock()
+	if err := h.rt.Stop(r.Context(), team, cid); err != nil && !errors.Is(err, ErrNotFound) {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	if err := q.DeleteInstance(r.Context(), dbgen.DeleteInstanceParams{TeamID: team, ChallengeID: cid}); err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
 	w.WriteHeader(http.StatusNoContent)
+}
+
+func (h *Handler) reset(w http.ResponseWriter, r *http.Request, u *auth.User) {
+	team, cid, ok := target(w, r, u)
+	if !ok || !h.allowed(w, r, u, policy.InstanceReset, teamResource(team, cid)) {
+		return
+	}
+	c, err := dbgen.New(h.pool).GetChallenge(r.Context(), dbgen.GetChallengeParams{ID: cid, IncludeHidden: true})
+	if database.IsNotFound(err) {
+		httpx.Error(w, http.StatusNotFound, "Challenge not found")
+		return
+	}
+	if err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	spec, err := h.loadSpec(r.Context(), team, c)
+	if errors.Is(err, ErrNoInstance) {
+		httpx.Error(w, http.StatusNotFound, "This challenge has no instance")
+		return
+	}
+	if err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
+
+	// Under the lock the reaper can't remove the row, nor another request the new container.
+	q, unlock, err := h.lockTeam(r.Context(), team)
+	if err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	defer unlock()
+	row, err := q.GetLiveInstance(r.Context(), dbgen.GetLiveInstanceParams{TeamID: team, ChallengeID: cid})
+	if database.IsNotFound(err) {
+		httpx.Error(w, http.StatusNotFound, "No running instance")
+		return
+	}
+	if err != nil {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	if err := h.rt.Stop(r.Context(), team, cid); err != nil && !errors.Is(err, ErrNotFound) {
+		httpx.InternalError(w, r, err)
+		return
+	}
+	inst, ok := h.launch(w, r, q, team, cid, spec)
+	if !ok {
+		return
+	}
+	inst.ExpiresAt = row.ExpiresAt
+	httpx.JSON(w, http.StatusOK, inst)
 }
 
 // admin routes
@@ -210,14 +288,5 @@ func (h *Handler) adminStop(w http.ResponseWriter, r *http.Request, u *auth.User
 	if !ok {
 		return
 	}
-	if err := h.rt.Stop(r.Context(), team, cid); err != nil && !errors.Is(err, ErrNotFound) {
-		httpx.InternalError(w, r, err)
-		return
-	}
-	err := dbgen.New(h.pool).DeleteInstance(r.Context(), dbgen.DeleteInstanceParams{TeamID: team, ChallengeID: cid})
-	if err != nil {
-		httpx.InternalError(w, r, err)
-		return
-	}
-	w.WriteHeader(http.StatusNoContent)
+	h.remove(w, r, team, cid)
 }
